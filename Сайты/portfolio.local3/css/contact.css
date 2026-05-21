@@ -1,0 +1,283 @@
+/* css/contact.css */
+@import url('https://fonts.googleapis.com/css2?family=Anton+SC&family=Gambetta:wght@500&family=Inter:wght@400;600&display=swap');
+
+:root {
+    --bg-main: #0E1011;
+    --text-primary: #FFFFFF;
+    --font-display: 'Anton SC', sans-serif;
+    --font-body: 'Inter', sans-serif;
+    --font-accent: 'Gambetta', serif;
+    --container-width: 1920px;
+    --border-color: #27272A;
+}
+
+/* Базовый сброс */
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { background-color: var(--bg-main); color: var(--text-primary); font-family: var(--font-body); }
+a { text-decoration: none; color: inherit; transition: opacity 0.3s ease; }
+a:hover { opacity: 0.7; }
+
+/* ========================================
+   ХЕДЕР (Такой же, как на главной)
+======================================== */
+.sticky-header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    background-color: #FFFFFF;
+    z-index: 1000;
+    border-bottom: 1px solid #EAEAF2;
+    padding: 20px 96px;
+}
+
+.header-container {
+    max-width: var(--container-width);
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.header-logo {
+    font-family: var(--font-display);
+    font-size: 24px;
+    font-weight: 400;
+    color: #0E1011;
+}
+
+.header-nav {
+    display: flex;
+    gap: 32px;
+}
+
+.header-nav a {
+    font-family: var(--font-body);
+    font-size: 22px;
+    font-weight: 600;
+    color: #0E1011;
+}
+
+.header-cta {
+    text-decoration: underline;
+    text-underline-offset: 4px;
+}
+
+/* ========================================
+   СТРАНИЦА КОНТАКТОВ (Макет: Фото слева, Форма справа)
+======================================== */
+.contact-page-wrapper {
+    background-color: #FFFFFF;
+    min-height: 100vh;
+    padding-top: 80px; /* Отступ под фиксированный хедер */
+}
+
+.contact-container {
+    max-width: var(--container-width);
+    margin: 0 auto;
+    display: flex;
+    min-height: calc(100vh - 80px);
+}
+
+/* Левая часть: Фото */
+.contact-image-wrapper {
+    flex: 1;
+    height: calc(100vh - 80px);
+    overflow: hidden;
+}
+
+.contact-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* Правая часть: Форма */
+.contact-form-wrapper {
+    flex: 1;
+    padding: 96px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.contact-title {
+    font-family: var(--font-display);
+    font-size: 160px;
+    line-height: 100%;
+    color: #0E1011;
+    text-transform: uppercase;
+    margin-bottom: 10px;
+}
+
+.contact-form {
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+}
+
+.form-row {
+    display: flex;
+    gap: 30px;
+}
+
+.form-group {
+    flex: 1;
+}
+
+.form-label {
+    display: block;
+    font-family: var(--font-accent);
+    font-size: 18px;
+    font-style: italic;
+    color: rgba(14, 16, 17, 0.6);
+    margin-bottom: 10px;
+}
+
+.form-input,
+.form-textarea {
+    width: 100%;
+    padding: 15px 20px;
+    border: 1px solid #0E1011;
+    font-family: var(--font-body);
+    font-size: 18px;
+    color: #0E1011;
+    background-color: transparent;
+    outline: none;
+}
+
+.form-textarea {
+    height: 150px;
+    resize: vertical;
+}
+
+.submit-btn {
+    display: inline-block;
+    padding: 18px 48px;
+    background-color: #0E1011;
+    color: #FFFFFF;
+    font-family: var(--font-body);
+    font-size: 20px;
+    font-weight: 600;
+    border: none;
+    border-radius: 50px;
+    cursor: pointer;
+    
+    /* Кнопка на всю ширину, как поля ввода */
+    width: 100%; 
+    text-align: center;
+}
+
+.submit-btn:hover {
+    opacity: 0.8;
+}
+
+.success-message {
+    color: green;
+    font-weight: bold;
+    margin-bottom: 30px;
+    padding: 15px;
+    background: #eaffea;
+    border-left: 4px solid green;
+}
+
+/* ========================================
+   ФУТЕР (Такой же, как на главной)
+======================================== */
+.site-footer {
+    padding: 96px 96px 64px;
+    background-color: var(--bg-main);
+    width: 100%;
+    border-top: 1px solid var(--border-color);
+}
+
+.footer-container {
+    max-width: var(--container-width);
+    margin: 0 auto;
+}
+
+.footer-logo {
+    font-family: var(--font-display);
+    font-size: 213px;
+    line-height: 1;
+    margin-bottom: 80px;
+    white-space: nowrap;
+    color: var(--text-primary);
+}
+
+.footer-nav-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 160px;
+    margin-bottom: 100px;
+}
+
+.nav-column ul { list-style: none; margin-top: 20px; }
+.nav-column li { margin-bottom: 12px; }
+.nav-column a {
+    font-family: var(--font-body);
+    font-size: 26px;
+    font-weight: 600;
+    color: var(--text-primary);
+    text-decoration: underline;
+    text-underline-offset: 4px;
+}
+
+.nav-title {
+    font-family: var(--font-accent);
+    font-size: 30px;
+    font-weight: 500;
+    color: #C1C1CC;
+    font-style: italic;
+    display: block;
+    margin-bottom: 10px;
+}
+
+.footer-bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-top: 1px solid var(--border-color);
+    padding-top: 40px;
+}
+
+.copyright, .back-to-top {
+    font-family: var(--font-body);
+    font-size: 18px;
+    color: var(--text-primary);
+    text-decoration: underline;
+}
+
+/* ========================================
+   АДАПТИВ
+======================================== */
+@media (max-width: 1200px) {
+    .sticky-header { padding: 15px 60px; }
+    .header-nav { gap: 24px; }
+    .header-nav a, .header-cta { font-size: 18px; }
+    
+    .contact-container { flex-direction: column; }
+    .contact-image-wrapper { height: 50vh; }
+    .contact-form-wrapper { padding: 60px 40px; }
+    .contact-title { font-size: 100px; }
+    
+    .site-footer { padding: 60px 40px; }
+    .footer-logo { font-size: 120px; }
+    .footer-nav-grid { grid-template-columns: repeat(2, 1fr); gap: 40px; }
+}
+
+@media (max-width: 768px) {
+    .sticky-header { padding: 15px 20px; }
+    .header-nav { display: none; } /* Скрываем меню на мобильных, если нет бургера */
+    .header-logo { font-size: 20px; }
+    
+    .contact-image-wrapper { height: 40vh; }
+    .contact-form-wrapper { padding: 40px 20px; }
+    .contact-title { font-size: 60px; margin-bottom: 40px; }
+    .form-row { flex-direction: column; gap: 20px; }
+    
+    .site-footer { padding: 60px 20px; }
+    .footer-logo { font-size: 60px; margin-bottom: 40px; }
+    .footer-nav-grid { grid-template-columns: 1fr; gap: 30px; }
+    .footer-bottom { flex-direction: column; gap: 20px; align-items: flex-start; }
+}

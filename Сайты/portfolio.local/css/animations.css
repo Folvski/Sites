@@ -1,0 +1,92 @@
+/* ========================================
+   МИКРО-АНИМАЦИИ (CSS ONLY)
+======================================== */
+
+
+/* --- 2. Эффекты при наведении (Hover) --- */
+
+/* Карточки проектов: легкий подъем и тень */
+.project-item {
+    transition: transform 0.4s ease, box-shadow 0.4s ease;
+}
+.project-item:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+    z-index: 2;
+}
+
+/* Картинки в проектах: плавный зум */
+.project-img {
+    transition: transform 0.6s ease;
+}
+.project-item:hover .project-img {
+    transform: scale(1.03);
+}
+
+/* Карточки отзывов: легкое свечение */
+.testimonial-card {
+    transition: transform 0.3s ease, background-color 0.3s ease;
+}
+.testimonial-card:hover {
+    transform: translateY(-5px);
+    /* Если фон светлый, тень будет виднее */
+    box-shadow: 20 30px 30px rgba(1,2,0,0.05); 
+}
+
+/* Кнопки: эффект "нажатия" и подъема */
+.cta-button, .submit-btn {
+    transition: all 0.3s ease;
+}
+.cta-button:hover, .submit-btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 20px rgba(0,0,0,0.15);
+}
+.cta-button:active, .submit-btn:active {
+    transform: translateY(1px);
+}
+
+/* Ссылки в меню: подчеркивание выезжает слева */
+.header-nav a, .nav-column a {
+    position: relative;
+    text-decoration: none;
+}
+.header-nav a::after, .nav-column a::after {
+    content: '';
+    position: absolute;
+    width: 0;
+    height: 2px;
+    bottom: -5px;
+    left: 0;
+    background-color: currentColor;
+    transition: width 0.3s ease;
+}
+.header-nav a:hover::after, .nav-column a:hover::after {
+    width: 100%;
+}
+
+/* Логотипы компаний: цвет при наведении */
+.company-logo {
+    transition: filter 0.3s ease, transform 0.3s ease;
+}
+.company-logo:hover {
+    filter: grayscale(0%) !important; /* Убираем ЧБ */
+    transform: scale(1.1);
+}
+
+/* Вопросы FAQ: плавное изменение фона */
+.faq-question {
+    transition: background-color 0.3s ease, padding-left 0.3s ease;
+}
+.faq-question:hover {
+    background-color: #dcdce6; /* Чуть темнее серый */
+    padding-left: 50px; /* Небольшой сдвиг текста вправо */
+}
+
+
+
+.avatar:hover {
+    transform: scale(1.2) translateY(-5px);
+    z-index: 10; /* Чтобы увеличенная аватарка была поверх других */
+    border-radius: 50%;
+    border: 3px solid #fff; /* Белая обводка при наведении */
+}

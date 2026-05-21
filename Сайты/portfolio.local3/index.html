@@ -1,0 +1,758 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ivan Nesterenko — Portfolio</title>
+    
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    
+    <style>
+        /* Подключение шрифтов */
+        @import url('https://fonts.googleapis.com/css2?family=Anton+SC&family=Gambetta:wght@500&family=Inter:wght@400;600&display=swap');
+        
+        :root {
+            --bg-main: #0E1011;
+            --font-display: 'Anton SC', sans-serif;
+            --font-body: 'Inter', sans-serif;
+            --font-accent: 'Gambetta', serif;
+        }
+        
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        body {
+            background-color: #FFFFFF;
+            font-family: var(--font-body);
+        }
+        
+        /* Кастомные стили */
+        .display-1, .display-2, .display-3, .display-4 {
+            font-family: var(--font-display);
+        }
+        
+        .logo-symbol {
+            display: inline-block;
+            margin-left: 10px;
+        }
+        
+        .section-label, .intro-label {
+            font-family: var(--font-accent);
+            font-size: 32px;
+            font-weight: 500;
+            color: rgba(14, 16, 17, 0.6);
+            font-style: italic;
+        }
+        
+        @media (max-width: 768px) {
+            .section-label, .intro-label { font-size: 18px; }
+        }
+        
+        /* Sticky image */
+        .sticky-image {
+            height: calc(100vh - 80px);
+            position: sticky;
+            top: 80px;
+            overflow: hidden;
+        }
+        .sticky-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        /* Проекты */
+        .project-item {
+            transition: transform 0.4s ease;
+            overflow: hidden;
+        }
+        .project-item:hover { transform: translateY(-10px); }
+        .project-img { transition: transform 0.6s ease; width: 100%; }
+        .project-item:hover .project-img { transform: scale(1.03); }
+        .project-overlay-title {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-family: var(--font-display);
+            font-size: 80px;
+            color: white;
+            text-align: center;
+            text-transform: uppercase;
+            text-shadow: 0 2px 10px rgba(0,0,0,0.5);
+            z-index: 2;
+        }
+        @media (max-width: 768px) {
+            .project-overlay-title { font-size: 40px; }
+        }
+        
+        /* Аватарки */
+        .avatar {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 3px solid #0E1011;
+            margin-left: -15px;
+            transition: transform 0.3s ease;
+            cursor: pointer;
+        }
+        .avatar:first-child { margin-left: 0; }
+        .avatar:hover {
+            transform: scale(1.2) translateY(-5px);
+            z-index: 10;
+        }
+        
+        /* Компании */
+        .company-logo {
+            filter: grayscale(100%);
+            transition: filter 0.3s ease, transform 0.3s ease;
+        }
+        .company-logo:hover {
+            filter: grayscale(0%);
+            transform: scale(1.05);
+        }
+        
+        /* Стили для секций */
+        .about-text {
+            color: #525252;
+            line-height: 1.8;
+        }
+        
+        .service-label {
+            font-family: var(--font-accent);
+            font-size: 25px;
+            color: rgba(14, 16, 17, 0.6);
+        }
+        
+        /* Адаптив для sticky-image */
+        @media (max-width: 992px) {
+            .sticky-image {
+                position: relative;
+                top: 0;
+                height: 50vh;
+            }
+        }
+        
+        /* Кастомные отступы */
+        .hero-section {
+            padding-top: 80px;
+        }
+
+        /* Дополнительные стили для карусели */
+        .carousel-control-prev-icon, .carousel-control-next-icon {
+            background-size: 50%;
+        }
+    </style>
+    
+    <link rel="icon" type="image/png" href="img/favicon.png">
+</head>
+<body data-bs-spy="scroll" data-bs-target="#mainNavbar" data-bs-offset="100">
+
+    <!-- ========== 1. NAVBAR ========== -->
+    <nav id="mainNavbar" class="navbar navbar-expand-lg fixed-top bg-white border-bottom py-3">
+        <div class="container-fluid px-4 px-lg-5">
+            <a class="navbar-brand fw-bold" href="#">NESTERENKO</a>
+            
+            <button class="navbar-toggler" type="button" data-bs-toggle="offcanvas" data-bs-target="#offcanvasNavbar">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            
+            <!-- Десктопное меню с 2. DROPDOWN -->
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto align-items-center gap-3">
+                    <li class="nav-item"><a class="nav-link" href="#projects">Projects</a></li>
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" data-bs-toggle="dropdown">Services</a>
+                        <ul class="dropdown-menu">
+                            <li><a class="dropdown-item" href="#services">Brand Strategy</a></li>
+                            <li><a class="dropdown-item" href="#services">Website Design</a></li>
+                            <li><a class="dropdown-item" href="#services">UI/UX Design</a></li>
+                        </ul>
+                    </li>
+                    <li class="nav-item"><a class="nav-link" href="#about">About</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#testimonials">Testimonials</a></li>
+                    <li class="nav-item"><a class="nav-link header-cta text-decoration-underline" href="#" data-bs-toggle="modal" data-bs-target="#contactModal">Let's Talk</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- ========== 3. OFFSCANVAS (мобильное меню) ========== -->
+    <div class="offcanvas offcanvas-start" tabindex="-1" id="offcanvasNavbar">
+        <div class="offcanvas-header">
+            <h5 class="offcanvas-title">Menu</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas"></button>
+        </div>
+        <div class="offcanvas-body">
+            <ul class="navbar-nav">
+                <li class="nav-item"><a class="nav-link" href="#projects" data-bs-dismiss="offcanvas">Projects</a></li>
+                <li class="nav-item"><a class="nav-link" href="#services" data-bs-dismiss="offcanvas">Services</a></li>
+                <li class="nav-item"><a class="nav-link" href="#about" data-bs-dismiss="offcanvas">About</a></li>
+                <li class="nav-item"><a class="nav-link" href="#testimonials" data-bs-dismiss="offcanvas">Testimonials</a></li>
+                <li class="nav-item"><a class="nav-link" href="#" data-bs-toggle="modal" data-bs-target="#contactModal">Let's Talk</a></li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- ========== HERO SECTION ========== -->
+    <section id="about" class="hero-section">
+        <div class="container-fluid px-0">
+            <div class="row g-0 align-items-start">
+                <div class="col-lg-6">
+                    <div class="sticky-image">
+                        <img src="img/IVAN PORTFOLIO BLACK 1.png" alt="Hero" class="img-fluid w-100">
+                    </div>
+                </div>
+                <div class="col-lg-6 bg-white p-4 p-lg-5">
+                    <h1 class="display-1 fw-normal text-uppercase">NESTERENKO<br>IVAN<br>STUDIO<span class="logo-symbol">©</span></h1>
+                    <p class="fst-italic fs-3 text-dark-50 mb-4">(Based in Grodno)</p>
+                    <p class="fs-3 fw-semibold mb-5">Crafting impactful brands and websites that drive growth and success.</p>
+                    
+                    <div class="about-block mt-5">
+                        <span class="section-label d-block mb-3">(About Us)</span>
+                        <h2 class="display-4 fw-normal text-uppercase">CREATIVE BRANDS,<br>POWERFUL WEBSITES</h2>
+                        <p class="about-text mt-4">We are passionate about creating meaningful brands and dynamic websites that stand out in today's competitive market. Our team combines strategic thinking with creative design to craft custom solutions that align with your business goals. From developing a unique brand identity to designing intuitive, responsive websites, we focus on delivering experiences that engage and convert.</p>
+                        <p class="about-text">With every project, we ensure that your brand's story is told in a way that resonates with your audience, builds trust, and drives growth. Let us help you transform your brand and take your digital presence to the next level.</p>
+                        
+                        <!-- ========== НОВЫЙ ВИДЖЕТ: COLLAPSE ("Читать далее") ========== -->
+                        <div class="collapse mt-3" id="readMoreCollapse">
+                            <p class="about-text">
+                                Additionally, we offer ongoing support and consultation to ensure your brand continues to grow and adapt to market changes. Our holistic approach guarantees long-term success and a strong digital presence that sets you apart from competitors. We pride ourselves on delivering measurable results and building lasting partnerships with our clients worldwide.
+                            </p>
+                            <p class="about-text">
+                                Our team stays at the forefront of design trends and technologies, ensuring your brand always looks modern and relevant. From startups to established enterprises, we've helped businesses of all sizes achieve their goals through strategic design and development.
+                            </p>
+                        </div>
+                        <button class="btn btn-link text-dark text-decoration-none p-0 mt-3" type="button" data-bs-toggle="collapse" data-bs-target="#readMoreCollapse" aria-expanded="false">
+                            <span class="fw-semibold" id="collapseBtnText">Read more <i class="bi bi-chevron-down"></i></span>
+                        </button>
+                        <!-- ========== КОНЕЦ COLLAPSE ========== -->
+                    </div>
+                    
+                    <div class="companies-block mt-5">
+                        <span class="section-label d-block mb-4">(Companies we worked with)</span>
+                        <div class="row g-4">
+                            <div class="col-6 col-md-4"><img src="img/logo-engine-room.png" class="img-fluid company-logo" alt="Engine Room"></div>
+                            <div class="col-6 col-md-4"><img src="img/logo-fairway-prime.png" class="img-fluid company-logo" alt="Fairway Prime"></div>
+                            <div class="col-6 col-md-4"><img src="img/logo-goldline.png" class="img-fluid company-logo" alt="Goldline"></div>
+                            <div class="col-6 col-md-4"><img src="img/logo-asgardia.png" class="img-fluid company-logo" alt="Asgardia"></div>
+                            <div class="col-6 col-md-4"><img src="img/logo-utosia.png" class="img-fluid company-logo" alt="Utosia"></div>
+                            <div class="col-6 col-md-4"><img src="img/logo-circle.png" class="img-fluid company-logo" alt="Circle"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== НОВЫЙ ВИДЖЕТ: CAROUSEL (слайдер с проектами) ========== -->
+    <section class="carousel-section py-5 bg-light">
+        <div class="container">
+            <div class="text-center mb-5">
+                <span class="intro-label d-block mb-2">(Featured Work)</span>
+                <h2 class="display-3 fw-normal text-uppercase">BEST PROJECTS</h2>
+                <p class="fs-4 text-secondary">Swipe to see our most outstanding creations</p>
+            </div>
+            
+            <div id="projectsCarousel" class="carousel slide" data-bs-ride="carousel">
+                <!-- Индикаторы -->
+                <div class="carousel-indicators">
+                    <button type="button" data-bs-target="#projectsCarousel" data-bs-slide-to="0" class="active" aria-current="true" aria-label="Slide 1"></button>
+                    <button type="button" data-bs-target="#projectsCarousel" data-bs-slide-to="1" aria-label="Slide 2"></button>
+                    <button type="button" data-bs-target="#projectsCarousel" data-bs-slide-to="2" aria-label="Slide 3"></button>
+                    <button type="button" data-bs-target="#projectsCarousel" data-bs-slide-to="3" aria-label="Slide 4"></button>
+                </div>
+                
+                <!-- Слайды -->
+                <div class="carousel-inner rounded-4">
+                    <div class="carousel-item active">
+                        <img src="img/1N.png" class="d-block w-100" alt="Engine Room" style="height: 550px; object-fit: cover;">
+                        <div class="carousel-caption d-none d-md-block bg-dark bg-opacity-50 rounded-3 p-4">
+                            <h3 class="text-white display-6">ENGINE ROOM</h3>
+                            <p class="text-white">Branding & Identity Design — 2026</p>
+                        </div>
+                    </div>
+                    <div class="carousel-item">
+                        <img src="img/2N.png" class="d-block w-100" alt="Fairway Prime" style="height: 550px; object-fit: cover;">
+                        <div class="carousel-caption d-none d-md-block bg-dark bg-opacity-50 rounded-3 p-4">
+                            <h3 class="text-white display-6">FAIRWAY PRIME</h3>
+                            <p class="text-white">Corporate Website — 2024</p>
+                        </div>
+                    </div>
+                    <div class="carousel-item">
+                        <img src="img/3N.png" class="d-block w-100" alt="Billiards Pro" style="height: 550px; object-fit: cover;">
+                        <div class="carousel-caption d-none d-md-block bg-dark bg-opacity-50 rounded-3 p-4">
+                            <h3 class="text-white display-6">BILLIARDS PRO</h3>
+                            <p class="text-white">Mobile App Design — 2023</p>
+                        </div>
+                    </div>
+                    <div class="carousel-item">
+                        <img src="img/4N.png" class="d-block w-100" alt="Glacier Sport" style="height: 550px; object-fit: cover;">
+                        <div class="carousel-caption d-none d-md-block bg-dark bg-opacity-50 rounded-3 p-4">
+                            <h3 class="text-white display-6">GLACIER SPORT</h3>
+                            <p class="text-white">Sports Branding — 2022</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Кнопки навигации -->
+                <button class="carousel-control-prev" type="button" data-bs-target="#projectsCarousel" data-bs-slide="prev">
+                    <span class="carousel-control-prev-icon bg-dark rounded-circle p-3" aria-hidden="true"></span>
+                    <span class="visually-hidden">Previous</span>
+                </button>
+                <button class="carousel-control-next" type="button" data-bs-target="#projectsCarousel" data-bs-slide="next">
+                    <span class="carousel-control-next-icon bg-dark rounded-circle p-3" aria-hidden="true"></span>
+                    <span class="visually-hidden">Next</span>
+                </button>
+            </div>
+        </div>
+    </section>
+    <!-- ========== КОНЕЦ CAROUSEL ========== -->
+
+    <!-- ========== PROJECTS SECTION ========== -->
+    <section id="projects" class="projects-section py-5">
+        <div class="container">
+            <div class="projects-header mb-5">
+                <span class="intro-label">(Selected Work) <span class="intro-number">(01)</span></span>
+                <h2 class="display-1 fw-normal text-uppercase">Projects</h2>
+                <p class="fs-2 fw-semibold text-secondary">Explore our recent projects showcasing creativity, innovation, and impactful design solutions.</p>
+            </div>
+        </div>
+        <div class="container-fluid px-0">
+            <div class="row g-0">
+                <div class="col-md-6">
+                    <div class="project-item position-relative">
+                        <img src="img/1N.png" class="project-img" alt="Project">
+                        <h3 class="project-overlay-title">ENGINE<br>ROOM</h3>
+                        <div class="project-info d-flex justify-content-between p-3 bg-white border-top">
+                            <span class="fw-semibold">Engine room</span>
+                            <span class="text-secondary">(2026)</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="project-item position-relative">
+                        <img src="img/2N.png" class="project-img" alt="Project">
+                        <h3 class="project-overlay-title">FAIRWAY<br>PRIME</h3>
+                        <div class="project-info d-flex justify-content-between p-3 bg-white border-top">
+                            <span class="fw-semibold">Fairway Prime</span>
+                            <span class="text-secondary">(2024)</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="project-item position-relative">
+                        <img src="img/3N.png" class="project-img" alt="Project">
+                        <h3 class="project-overlay-title">BILLIARDS<br>PRO</h3>
+                        <div class="project-info d-flex justify-content-between p-3 bg-white border-top">
+                            <span class="fw-semibold">Billiards Pro</span>
+                            <span class="text-secondary">(2023)</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="project-item position-relative">
+                        <img src="img/4N.png" class="project-img" alt="Project">
+                        <h3 class="project-overlay-title">GLACIER<br>SPORT</h3>
+                        <div class="project-info d-flex justify-content-between p-3 bg-white border-top">
+                            <span class="fw-semibold">Glacier Sport</span>
+                            <span class="text-secondary">(2022)</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== CTA SECTION ========== -->
+    <section class="cta-section bg-black text-white py-5">
+        <div class="container text-center">
+            <span class="cta-label d-block mb-3 text-white-50">TRUSTED BY OVER +1K</span>
+            <div class="cta-avatars d-flex justify-content-center mb-4">
+                <img src="img/Client 1.png" alt="Client 1" class="avatar" data-bs-toggle="tooltip" title="Анна Смирнова">
+                <img src="img/Client 2.png" alt="Client 2" class="avatar" data-bs-toggle="tooltip" title="Иван Петров">
+                <img src="img/Client 3.png" alt="Client 3" class="avatar" data-bs-toggle="tooltip" title="Мария Иванова">
+                <img src="img/Client 4.png" alt="Client 4" class="avatar" data-bs-toggle="tooltip" title="Дмитрий Сидоров">
+                <img src="img/Client 5.png" alt="Client 5" class="avatar" data-bs-toggle="tooltip" title="Елена Козлова">
+                <img src="img/Client 6.png" alt="Client 6" class="avatar" data-bs-toggle="tooltip" title="Алексей Морозов">
+                <img src="img/Client 7.png" alt="Client 7" class="avatar" data-bs-toggle="tooltip" title="Ольга Новикова">
+                <img src="img/Client 8.png" alt="Client 8" class="avatar" data-bs-toggle="tooltip" title="Павел Соколов">
+            </div>
+            <h2 class="display-4 text-white-50 text-uppercase">I AM TRUSTED BY MORE THAN 100<br>COMPANIES AROUND THE WORLD</h2>
+            <button class="btn btn-light rounded-pill px-5 py-3 mt-4" data-bs-toggle="modal" data-bs-target="#contactModal">Send Message</button>
+        </div>
+    </section>
+
+    <!-- ========== НОВЫЙ ВИДЖЕТ: PROGRESS (навыки и компетенции) ========== -->
+    <section class="skills-section py-5 bg-white">
+        <div class="container">
+            <div class="row justify-content-between align-items-center">
+                <div class="col-lg-5">
+                    <span class="intro-label d-block mb-3">(Our Expertise)</span>
+                    <h2 class="display-3 fw-normal text-uppercase mb-4">SKILLS &<br>EXPERIENCE</h2>
+                    <p class="text-secondary">We combine years of expertise with modern tools to deliver outstanding results that exceed client expectations.</p>
+                </div>
+                <div class="col-lg-6">
+                    <div class="mb-4">
+                        <div class="d-flex justify-content-between mb-2">
+                            <span class="fw-semibold">Brand Strategy</span>
+                            <span class="text-secondary">95%</span>
+                        </div>
+                        <div class="progress" style="height: 8px;">
+                            <div class="progress-bar bg-dark" role="progressbar" style="width: 95%" aria-valuenow="95" aria-valuemin="0" aria-valuemax="100"></div>
+                        </div>
+                    </div>
+                    <div class="mb-4">
+                        <div class="d-flex justify-content-between mb-2">
+                            <span class="fw-semibold">Web Design</span>
+                            <span class="text-secondary">98%</span>
+                        </div>
+                        <div class="progress" style="height: 8px;">
+                            <div class="progress-bar bg-dark" role="progressbar" style="width: 98%"></div>
+                        </div>
+                    </div>
+                    <div class="mb-4">
+                        <div class="d-flex justify-content-between mb-2">
+                            <span class="fw-semibold">UI/UX Design</span>
+                            <span class="text-secondary">92%</span>
+                        </div>
+                        <div class="progress" style="height: 8px;">
+                            <div class="progress-bar bg-dark" role="progressbar" style="width: 92%"></div>
+                        </div>
+                    </div>
+                    <div class="mb-4">
+                        <div class="d-flex justify-content-between mb-2">
+                            <span class="fw-semibold">Development</span>
+                            <span class="text-secondary">89%</span>
+                        </div>
+                        <div class="progress" style="height: 8px;">
+                            <div class="progress-bar bg-dark" role="progressbar" style="width: 89%"></div>
+                        </div>
+                    </div>
+                    <div>
+                        <div class="d-flex justify-content-between mb-2">
+                            <span class="fw-semibold">Client Satisfaction</span>
+                            <span class="text-secondary">100%</span>
+                        </div>
+                        <div class="progress" style="height: 8px;">
+                            <div class="progress-bar bg-dark" role="progressbar" style="width: 100%"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- ========== КОНЕЦ PROGRESS ========== -->
+
+    <!-- ========== SERVICES SECTION ========== -->
+    <section id="services" class="services-section">
+        <div class="container">
+            <div class="services-header mb-5 pt-5">
+                <span class="intro-label">(What we do) <span class="intro-number">(02)</span></span>
+                <h2 class="display-1 fw-normal text-uppercase">SERVICES</h2>
+                <p class="fs-2 fw-semibold text-secondary">Discover our tailored services designed to elevate your brand, enhance user experience.</p>
+            </div>
+        </div>
+        <div class="container-fluid px-0">
+            <!-- Услуга 1 -->
+            <div class="row g-0 align-items-center">
+                <div class="col-lg-6"><img src="img/1.png" class="img-fluid w-100" alt="Brand Strategy" style="height: 100vh; object-fit: cover;"></div>
+                <div class="col-lg-6 bg-white p-5">
+                    <h2 class="display-1 fw-normal text-uppercase">BRAND<br>STRATEGY</h2>
+                    <p class="fs-3 fw-semibold mb-4">Build a strong, cohesive brand identity to connect with your audience.</p>
+                    <span class="service-label d-block mb-3">(Branding Services)</span>
+                    <div class="row g-3">
+                        <div class="col-6 fw-semibold">Brand Discovery</div>
+                        <div class="col-6 fw-semibold">Visual Identity Design</div>
+                        <div class="col-6 fw-semibold">Brand Positioning</div>
+                        <div class="col-6 fw-semibold">Brand Guidelines</div>
+                    </div>
+                </div>
+            </div>
+            <!-- Услуга 2 (реверс) -->
+            <div class="row g-0 align-items-center flex-row-reverse">
+                <div class="col-lg-6"><img src="img/2.png" class="img-fluid w-100" alt="Website Design" style="height: 100vh; object-fit: cover;"></div>
+                <div class="col-lg-6 bg-white p-5">
+                    <h2 class="display-1 fw-normal text-uppercase">WEBSITE<br>DESIGN</h2>
+                    <p class="fs-3 fw-semibold mb-4">Create custom, responsive websites that engage users and drive conversions.</p>
+                    <span class="service-label d-block mb-3">(Website Services)</span>
+                    <div class="row g-3">
+                        <div class="col-6 fw-semibold">Website Design</div>
+                        <div class="col-6 fw-semibold">Framer Development</div>
+                        <div class="col-6 fw-semibold">Webflow Development</div>
+                        <div class="col-6 fw-semibold">Website Support</div>
+                    </div>
+                </div>
+            </div>
+            <!-- Услуга 3 -->
+            <div class="row g-0 align-items-center">
+                <div class="col-lg-6"><img src="img/3.png" class="img-fluid w-100" alt="UI/UX Design" style="height: 100vh; object-fit: cover;"></div>
+                <div class="col-lg-6 bg-white p-5">
+                    <h2 class="display-1 fw-normal text-uppercase">UI/UX<br>DESIGN</h2>
+                    <p class="fs-3 fw-semibold mb-4">Enhance user experience through intuitive and user-centered design solutions.</p>
+                    <span class="service-label d-block mb-3">(UI/UX Services)</span>
+                    <div class="row g-3">
+                        <div class="col-6 fw-semibold">User Research</div>
+                        <div class="col-6 fw-semibold">Wireframing</div>
+                        <div class="col-6 fw-semibold">Usability Testing</div>
+                        <div class="col-6 fw-semibold">UI/UX Audits</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== 9. TABS (виджет) ========== -->
+    <section class="tabs-section py-5 bg-white">
+        <div class="container">
+            <div class="row justify-content-center">
+                <div class="col-lg-10">
+                    <ul class="nav nav-tabs justify-content-center border-0 mb-4" id="infoTab" role="tablist">
+                        <li class="nav-item" role="presentation">
+                            <button class="nav-link active fs-4 fw-semibold" id="mission-tab" data-bs-toggle="tab" data-bs-target="#mission" type="button" role="tab">Mission</button>
+                        </li>
+                        <li class="nav-item" role="presentation">
+                            <button class="nav-link fs-4 fw-semibold" id="vision-tab" data-bs-toggle="tab" data-bs-target="#vision" type="button" role="tab">Vision</button>
+                        </li>
+                        <li class="nav-item" role="presentation">
+                            <button class="nav-link fs-4 fw-semibold" id="values-tab" data-bs-toggle="tab" data-bs-target="#values" type="button" role="tab">Values</button>
+                        </li>
+                    </ul>
+                    <div class="tab-content text-center" id="infoTabContent">
+                        <div class="tab-pane fade show active" id="mission" role="tabpanel">
+                            <p class="fs-5 lh-lg">Our mission is to empower businesses with exceptional branding and digital experiences that drive measurable growth. We combine strategy, creativity, and technology to solve real-world problems and create lasting value for our clients.</p>
+                        </div>
+                        <div class="tab-pane fade" id="vision" role="tabpanel">
+                            <p class="fs-5 lh-lg">We envision a world where every brand has the power to connect meaningfully with its audience, using design as a tool for positive change and innovation. We strive to be at the forefront of this transformation.</p>
+                        </div>
+                        <div class="tab-pane fade" id="values" role="tabpanel">
+                            <p class="fs-5 lh-lg">Integrity, creativity, collaboration, and excellence are at the core of everything we do. We believe in building long-term partnerships based on trust, transparency, and delivering exceptional results.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== 10. ACCORDION (виджет для FAQ) ========== -->
+    <section class="faq-section py-5 bg-white">
+        <div class="container">
+            <div class="row g-5 align-items-center">
+                <div class="col-lg-5">
+                    <span class="intro-label d-block mb-3">(FAQ)</span>
+                    <h2 class="display-3 fw-normal text-uppercase">FREQUENTLY ASKED<br>QUESTIONS</h2>
+                    <p class="text-secondary mt-3">Explore our FAQ section to get detailed insights into the features, functionalities, and benefits of using SASS for streamlining operations and boosting sales.</p>
+                </div>
+                <div class="col-lg-7">
+                    <div class="accordion" id="faqAccordion">
+                        <div class="accordion-item border-0 bg-light mb-3">
+                            <h2 class="accordion-header">
+                                <button class="accordion-button bg-light fw-semibold" type="button" data-bs-toggle="collapse" data-bs-target="#faq1">
+                                    How does SASS help me boost sales through analytics?
+                                </button>
+                            </h2>
+                            <div id="faq1" class="accordion-collapse collapse show" data-bs-parent="#faqAccordion">
+                                <div class="accordion-body text-secondary">I have to admit i'm not a big ad. I swear to god, loren is a comforter. The elite were evacuated when they were evacuated. I have to admit i'm not a big ad i don't deserve it.</div>
+                            </div>
+                        </div>
+                        <div class="accordion-item border-0 bg-light mb-3">
+                            <h2 class="accordion-header">
+                                <button class="accordion-button collapsed bg-light fw-semibold" type="button" data-bs-toggle="collapse" data-bs-target="#faq2">
+                                    Is SASS compatible with different ecommerce platforms and payment gateways?
+                                </button>
+                            </h2>
+                            <div id="faq2" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                                <div class="accordion-body text-secondary">I swear to god, loren is a comforter. The elite were evacuated when they were evacuated. I have to admit i'm not a big ad i don't deserve it.</div>
+                            </div>
+                        </div>
+                        <div class="accordion-item border-0 bg-light mb-3">
+                            <h2 class="accordion-header">
+                                <button class="accordion-button collapsed bg-light fw-semibold" type="button" data-bs-toggle="collapse" data-bs-target="#faq3">
+                                    Can I track and manage my inventory efficiently with SASS?
+                                </button>
+                            </h2>
+                            <div id="faq3" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                                <div class="accordion-body text-secondary">The elite were evacuated when they were evacuated. I have to admit i'm not a big ad. I swear to god, loren is a comforter.</div>
+                            </div>
+                        </div>
+                        <div class="accordion-item border-0 bg-light">
+                            <h2 class="accordion-header">
+                                <button class="accordion-button collapsed bg-light fw-semibold" type="button" data-bs-toggle="collapse" data-bs-target="#faq4">
+                                    What specific ecommerce operations can I streamline with SASS?
+                                </button>
+                            </h2>
+                            <div id="faq4" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                                <div class="accordion-body text-secondary">I have to admit i'm not a big ad. I swear to god, loren is a comforter. The elite were evacuated when they were evacuated.</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== TESTIMONIALS SECTION (краткая версия) ========== -->
+    <section id="testimonials" class="testimonials-section py-5 bg-white">
+        <div class="container-fluid px-0">
+            <div class="testimonials-header px-4 px-lg-5 mb-5">
+                <span class="section-label">(Testimonials) <span class="section-number">(03)</span></span>
+                <h2 class="display-1 fw-normal text-uppercase">WHAT OUR<br>CLIENTS SAY</h2>
+                <p class="fs-2 fw-semibold text-secondary">Hear our clients about their success stories and experiences with us.</p>
+            </div>
+            <div class="row g-0">
+                <div class="col-md-6 col-lg-4">
+                    <div class="testimonial-card bg-light p-4 h-100">
+                        <div class="quote-icon fs-1 mb-3">“</div>
+                        <h3 class="fs-3 fw-semibold mb-3">Strategic Branding & Identity With Immediate Impact.</h3>
+                        <p class="text-secondary mb-4">Our new branding resonated with our audience immediately. We've received so many compliments and new business inquiries.</p>
+                        <div class="d-flex align-items-center gap-3">
+                            <img src="img/Anton Smirnov.png" class="rounded-circle" style="width: 60px; height: 60px; object-fit: cover;" alt="Anton">
+                            <div><strong>Anton Smirnov</strong><br><span class="text-secondary fst-italic">Business Analytic</span></div>
+                        </div>
+                    </div>
+                </div>
+               
+                <div class="col-md-6 col-lg-4">
+                    <div class="testimonial-card bg-gray p-4 h-100" style="background-color: #EAEAF2;">
+                        <div class="quote-icon fs-1 mb-3">“</div>
+                        <h3 class="fs-3 fw-semibold mb-3">Creative Solutions That Drove Real Results for Our Website.</h3>
+                        <p class="text-secondary mb-4">Our new branding resonated with our audience immediately. We've received so many compliments and new business inquiries.</p>
+                        <div class="d-flex align-items-center gap-3">
+                            <img src="img/Jacob Elordi.png" class="rounded-circle" style="width: 60px; height: 60px; object-fit: cover;" alt="Jacob">
+                            <div><strong>Jacob Elordi</strong><br><span class="text-secondary fst-italic">Urban Interiors</span></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== FOOTER ========== -->
+    <footer class="site-footer bg-black text-white py-5">
+        <div class="container">
+            <h2 class="display-1 fw-normal text-uppercase mb-5">IVAN NESTERENKO<span class="logo-symbol">©</span></h2>
+            <div class="row g-5">
+                <div class="col-md-3">
+                    <span class="nav-title d-block mb-3" style="font-family: var(--font-accent); font-size: 30px; color: #C1C1CC; font-style: italic;">(Pages)</span>
+                    <ul class="list-unstyled">
+                        <li class="mb-2"><a href="#" class="text-white text-decoration-underline">Home</a></li>
+                        <li class="mb-2"><a href="#" class="text-white text-decoration-underline">Service</a></li>
+                        <li class="mb-2"><a href="#" class="text-white text-decoration-underline">About</a></li>
+                        <li class="mb-2"><a href="contact.html" class="text-white text-decoration-underline">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-3">
+                    <span class="nav-title d-block mb-3" style="font-family: var(--font-accent); font-size: 30px; color: #C1C1CC; font-style: italic;">(CMS)</span>
+                    <ul class="list-unstyled">
+                        <li class="mb-2"><a href="#" class="text-white text-decoration-underline">Work</a></li>
+                        <li class="mb-2"><a href="#" class="text-white text-decoration-underline">Work Single</a></li>
+                        <li class="mb-2"><a href="#" class="text-white text-decoration-underline">Blog</a></li>
+                        <li class="mb-2"><a href="#" class="text-white text-decoration-underline">Blog Single</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-3">
+                    <span class="nav-title d-block mb-3" style="font-family: var(--font-accent); font-size: 30px; color: #C1C1CC; font-style: italic;">(Utility Pages)</span>
+                    <ul class="list-unstyled">
+                        <li class="mb-2"><a href="#" class="text-white text-decoration-underline">404</a></li>
+                        <li class="mb-2"><a href="#" class="text-white text-decoration-underline">Licensing</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-3">
+                    <span class="nav-title d-block mb-3" style="font-family: var(--font-accent); font-size: 30px; color: #C1C1CC; font-style: italic;">(Socials)</span>
+                    <ul class="list-unstyled">
+                        <li class="mb-2"><a href="#" class="text-white text-decoration-underline">Instagram</a></li>
+                        <li class="mb-2"><a href="#" class="text-white text-decoration-underline">Behance</a></li>
+                        <li class="mb-2"><a href="#" class="text-white text-decoration-underline">Dribbble</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom d-flex justify-content-between align-items-center border-top pt-4 mt-5">
+                <p class="mb-0">By Nesterenko Ivan Andreevich</p>
+                <a href="#" id="backToTop" class="text-white text-decoration-underline" data-bs-toggle="popover" title="Наверх" data-bs-content="Вернуться в начало страницы">Back to Top</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ========== 5. MODAL (виджет) ========== -->
+    <div class="modal fade" id="contactModal" tabindex="-1" aria-labelledby="contactModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="contactModalLabel">Let's Talk</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <form id="contactForm">
+                        <div class="mb-3">
+                            <label class="form-label">Name</label>
+                            <input type="text" class="form-control" required>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Email</label>
+                            <input type="email" class="form-control" required>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Message</label>
+                            <textarea class="form-control" rows="3"></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-dark w-100 py-2">Send Message</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ========== 6. TOAST (виджет) ========== -->
+    <div class="toast-container position-fixed bottom-0 end-0 p-3">
+        <div id="welcomeToast" class="toast" role="alert" data-bs-autohide="true" data-bs-delay="4000">
+            <div class="toast-header">
+                <i class="bi bi-gem me-2"></i>
+                <strong class="me-auto">Ivan Nesterenko Studio</strong>
+                <small>только что</small>
+                <button type="button" class="btn-close" data-bs-dismiss="toast"></button>
+            </div>
+            <div class="toast-body">
+                👋 Добро пожаловать! Рады видеть вас на сайте.
+            </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap JS (обязателен для работы виджетов) -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <!-- Минимальный JS для тултипов, поповеров и тоста (без отдельного файла) -->
+    <script>
+        // Инициализация тултипов (7. TOOLTIP)
+        document.querySelectorAll('[data-bs-toggle="tooltip"]').forEach(el => new bootstrap.Tooltip(el));
+        
+        // Инициализация поповеров (8. POPOVER)
+        document.querySelectorAll('[data-bs-toggle="popover"]').forEach(el => new bootstrap.Popover(el));
+        
+        // Показываем тост (6. TOAST)
+        var toastEl = document.getElementById('welcomeToast');
+        if (toastEl) {
+            var toast = new bootstrap.Toast(toastEl, { autohide: true, delay: 4000 });
+            toast.show();
+        }
+        
+        // Плавный скролл для кнопки Back to Top
+        document.getElementById('backToTop')?.addEventListener('click', function(e) {
+            e.preventDefault();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+
+        // Меняем текст кнопки Collapse при открытии/закрытии
+        var collapseBtn = document.getElementById('readMoreCollapse');
+        if (collapseBtn) {
+            collapseBtn.addEventListener('show.bs.collapse', function () {
+                document.getElementById('collapseBtnText').innerHTML = 'Read less <i class="bi bi-chevron-up"></i>';
+            });
+            collapseBtn.addEventListener('hide.bs.collapse', function () {
+                document.getElementById('collapseBtnText').innerHTML = 'Read more <i class="bi bi-chevron-down"></i>';
+            });
+        }
+    </script>
+</body>
+</html>

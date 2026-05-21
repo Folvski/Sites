@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ivan Nesterenko — Portfolio</title>
+    <!-- Подключение стилей -->
+    <link rel="stylesheet" href="css/style.css">
+         <link rel="stylesheet" href="css/animations.css">
+         <link rel="icon" type="image/png" href="img/favicon.png">
+</head>
+<body>
+
+    <!-- ПРОСТОЙ ХЕДЕР С БУРГЕРОМ -->
+    <header class="simple-header">
+        <div class="header-container">
+            <a href="#" class="header-logo">NESTERENKO</a>
+            
+            <!-- Кнопка Бургера -->
+            <button class="burger-btn" aria-label="Menu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+
+            <!-- Десктопное меню -->
+            <nav class="desktop-nav">
+                <a href="#projects">Projects</a>
+                <a href="#services">Services</a>
+                <a href="#about">About</a>
+                <a href="#journal">Journal</a>
+                <a href="contact.php" class="header-cta">Let's Talk</a>
+            </nav>
+        </div>
+
+        <!-- Мобильное меню -->
+        <div class="mobile-menu">
+            <a href="#projects">Projects</a>
+            <a href="#services">Services</a>
+            <a href="#about">About</a>
+            <a href="#journal">Journal</a>
+            <a href="contact.php">Let's Talk</a>
+        </div>
+    </header>
+
+    <!-- HERO SECTION -->
+    <section class="hero-section">
+        <div class="hero-container">
+            <!-- Левая часть: Фото -->
+            <div class="hero-image-wrapper">
+                <img src="img/IVAN PORTFOLIO BLACK 1.png" alt="Hero Image" class="hero-img">
+            </div>
+
+            <!-- Правая часть: Контент (Хедера здесь больше нет) -->
+            <div class="hero-content">
+                <h1 class="hero-title">NESTERENKO<br>IVAN<br>STUDIO<span class="logo-symbol">©</span></h1>
+                <p class="hero-location">(Based in Grodno)</p>
+                <p class="hero-subtitle">Crafting impactful brands and websites that drive growth and success.</p>
+
+                <div class="about-block">
+                    <span class="section-label">(About Us)</span>
+                    <h2 class="about-title">CREATIVE BRANDS,<br>POWERFUL WEBSITES</h2>
+                    <p class="about-text">
+                        We are passionate about creating meaningful brands and dynamic websites that stand out in today's competitive market. Our team combines strategic thinking with creative design to craft custom solutions that align with your business goals. From developing a unique brand identity to designing intuitive, responsive websites, we focus on delivering experiences that engage and convert.
+                    </p>
+                    <p class="about-text">
+                        With every project, we ensure that your brand's story is told in a way that resonates with your audience, builds trust, and drives growth. Let us help you transform your brand and take your digital presence to the next level.
+                    </p>
+                </div>
+
+                <div class="companies-block">
+                    <span class="section-label">(Companies we worked with)</span>
+                    <div class="companies-grid">
+                        <img src="img/logo-engine-room.png" alt="Engine Room" class="company-logo">
+                        <img src="img/logo-fairway-prime.png" alt="Fairway Prime" class="company-logo">
+                        <img src="img/logo-goldline.png" alt="Goldline" class="company-logo">
+                        <img src="img/logo-asgardia.png" alt="Asgardia" class="company-logo">
+                        <img src="img/logo-utosia.png" alt="Utosia" class="company-logo">
+                        <img src="img/logo-circle.png" alt="Circle" class="company-logo">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ЗАГОЛОВОК СЕКЦИИ PROJECTS -->
+    <section class="services-intro">
+        <div class="container services-intro-container">
+            <span class="intro-label">(Selected Work) <span class="intro-number">(01)</span></span>
+            <h2 class="intro-title">Projects</h2>
+            <p class="intro-subtitle">Explore our recent projects showcasing creativity, innovation, and impactful design solutions.</p>
+        </div>
+    </section>
+
+    <!-- СЕКЦИЯ ПРОЕКТОВ -->
+    <section class="projects-section">
+        <div class="projects-container">
+            <!-- Проект 1 -->
+            <article class="project-item">
+                <div class="project-image-wrapper">
+                    <img src="img/1N.png" alt="Engine Room" class="project-img">
+                    <h3 class="project-overlay-title">ENGINE<br>ROOM</h3>
+                </div>
+                <div class="project-info">
+                    <span class="project-name">Engine room</span>
+                    <span class="project-year">(2026)</span>
+                </div>
+            </article>
+            <!-- Проект 2 -->
+            <article class="project-item">
+                <div class="project-image-wrapper">
+                    <img src="img/2N.png" alt="Fairway Prime" class="project-img">
+                    <h3 class="project-overlay-title">FAIRWAY<br>PRIME</h3>
+                </div>
+                <div class="project-info">
+                    <span class="project-name">Fairway Prime</span>
+                    <span class="project-year">(2024)</span>
+                </div>
+            </article>
+            <!-- Проект 3 -->
+            <article class="project-item">
+                <div class="project-image-wrapper">
+                    <img src="img/3N.png" alt="Billiards Pro" class="project-img">
+                    <h3 class="project-overlay-title">BILLIARDS<br>PRO</h3>
+                </div>
+                <div class="project-info">
+                    <span class="project-name">Billiards Pro</span>
+                    <span class="project-year">(2023)</span>
+                </div>
+            </article>
+            <!-- Проект 4 -->
+            <article class="project-item">
+                <div class="project-image-wrapper">
+                    <img src="img/4N.png" alt="Glacier Sport" class="project-img">
+                    <h3 class="project-overlay-title">GLACIER<br>SPORT</h3>
+                </div>
+                <div class="project-info">
+                    <span class="project-name">Glacier Sport</span>
+                    <span class="project-year">(2022)</span>
+                </div>
+            </article>
+        </div>
+    </section>
+
+    <!-- CTA SECTION -->
+    <section class="cta-section">
+        <div class="cta-container">
+            <span class="cta-label">TRUSTED BY OVER +1K</span>
+            <div class="cta-avatars">
+                <img src="img/Client 1.png" alt="Client 1" class="avatar">
+                <img src="img/Client 2.png" alt="Client 2" class="avatar">
+                <img src="img/Client 3.png" alt="Client 3" class="avatar">
+                <img src="img/Client 4.png" alt="Client 4" class="avatar">
+                <img src="img/Client 5.png" alt="Client 5" class="avatar">
+                <img src="img/Client 6.png" alt="Client 6" class="avatar">
+                <img src="img/Client 7.png" alt="Client 7" class="avatar">
+                <img src="img/Client 8.png" alt="Client 8" class="avatar">
+            </div>
+            <h2 class="cta-title">I AM TRUSTED BY MORE THAN 100<br>COMPANIES AROUND THE WORLD</h2>
+            <a href="contact.php" class="cta-button">Send Message</a>
+        </div>
+    </section>
+
+    <!-- ЗАГОЛОВОК СЕКЦИИ SERVICES -->
+    <section class="services-intro">
+        <div class="container services-intro-container">
+            <span class="intro-label">(What we do) <span class="intro-number">(02)</span></span>
+            <h2 class="intro-title">SERVICES</h2>
+            <p class="intro-subtitle">Discover our tailored services designed to elevate your brand, enhance user experience.</p>
+        </div>
+    </section>
+
+    <!-- SERVICES SECTION -->
+    <section class="services-section">
+        <!-- Блок 1 -->
+        <article class="service-block">
+            <div class="service-image">
+                <img src="img/1.png" alt="Brand Strategy">
+            </div>
+            <div class="service-text">
+                <h2 class="service-title">BRAND<br>STRATEGY</h2>
+                <p class="service-subtitle">Build a strong, cohesive brand identity to connect with your audience.</p>
+                <span class="service-label">(Branding Services)</span>
+                <ul class="service-list">
+                    <li>Brand Discovery</li>
+                    <li>Visual Identity Design</li>
+                    <li>Brand Positioning</li>
+                    <li>Brand Guidelines</li>
+                </ul>
+            </div>
+        </article>
+        <!-- Блок 2 -->
+        <article class="service-block reverse">
+            <div class="service-image">
+                <img src="img/2.png" alt="Website Design">
+            </div>
+            <div class="service-text">
+                <h2 class="service-title">WEBSITE<br>DESIGN</h2>
+                <p class="service-subtitle">Create custom, responsive websites that engage users and drive conversions.</p>
+                <span class="service-label">(Website Services)</span>
+                <ul class="service-list">
+                    <li>Website Design</li>
+                    <li>Framer Development</li>
+                    <li>Webflow Development</li>
+                    <li>Website Support</li>
+                </ul>
+            </div>
+        </article>
+        <!-- Блок 3 -->
+        <article class="service-block">
+            <div class="service-image">
+                <img src="img/3.png" alt="UI/UX Design">
+            </div>
+            <div class="service-text">
+                <h2 class="service-title">UI/UX<br>DESIGN</h2>
+                <p class="service-subtitle">Enhance user experience through intuitive and user-centered design solutions.</p>
+                <span class="service-label">(UI/UX Services)</span>
+                <ul class="service-list">
+                    <li>User Research</li>
+                    <li>Wireframing</li>
+                    <li>Usability Testing</li>
+                    <li>UI/UX Audits</li>
+                </ul>
+            </div>
+        </article>
+    </section>
+
+    <!-- TESTIMONIALS SECTION -->
+    <section class="testimonials-section">
+        <div class="testimonials-container">
+            <div class="testimonials-header">
+                <span class="section-label">(Testimonials) <span class="section-number">(03)</span></span>
+                <h2 class="section-title">WHAT OUR<br>CLIENTS SAY</h2>
+                <p class="section-subtitle">Hear our clients about their success stories and experiences with us.</p>
+            </div>
+            <!-- Карточка 1 -->
+            <article class="testimonial-card bg-light">
+                <div class="quote-icon">“</div>
+                <h3 class="testimonial-title">Strategic Branding & Identity With Immediate Impact.</h3>
+                <p class="testimonial-text">Our new branding resonated with our audience immediately. We've received so many compliments and new business inquiries.</p>
+                <div class="testimonial-author">
+                    <img src="img/Anton Smirnov.png" alt="Anton Smirnov" class="author-avatar">
+                    <div class="author-info">
+                        <span class="author-name">Anton Smirnov</span>
+                        <span class="author-role">(Business Analitic)</span>
+                    </div>
+                </div>
+            </article>
+            <!-- Карточка 2 -->
+            <article class="testimonial-card bg-gray">
+                <div class="quote-icon">“</div>
+                <h3 class="testimonial-title">Creative Solutions That Drove Real Results for Our Website.</h3>
+                <p class="testimonial-text">Our new branding resonated with our audience immediately. We've received so many compliments and new business inquiries.</p>
+                <div class="testimonial-author">
+                    <img src="img/Jacob Elordi.png" alt="Jacob Elordi" class="author-avatar">
+                    <div class="author-info">
+                        <span class="author-name">Jacob Elordi</span>
+                        <span class="author-role">(Urban Interiors)</span>
+                    </div>
+                </div>
+            </article>
+            <!-- Карточка 3 -->
+            <article class="testimonial-card bg-light">
+                <div class="quote-icon">“</div>
+                <h3 class="testimonial-title">That was fantastic!</h3>
+                <p class="testimonial-text">Our new branding resonated with our audience immediately. We've received so many compliments and new business inquiries.</p>
+                <div class="testimonial-author">
+                    <img src="img/Ivan Donghill.png" alt="Ivan Donghill" class="author-avatar">
+                    <div class="author-info">
+                        <span class="author-name">Ivan Donghill</span>
+                        <span class="author-role">(Meneger)</span>
+                    </div>
+                </div>
+            </article>
+            <!-- Карточка 4 -->
+            <article class="testimonial-card bg-gray">
+                <div class="quote-icon">“</div>
+                <h3 class="testimonial-title">UX Design That Transformed Our User Experience.</h3>
+                <p class="testimonial-text">Our new branding resonated with our audience immediately. We've received so many compliments and new business inquiries.</p>
+                <div class="testimonial-author">
+                    <img src="img/Ilua Belov.png" alt="Ilua Belov" class="author-avatar">
+                    <div class="author-info">
+                        <span class="author-name">Ilua Belov</span>
+                        <span class="author-role">(SEO)</span>
+                    </div>
+                </div>
+            </article>
+            <!-- Карточка 5 -->
+            <article class="testimonial-card bg-light">
+                <div class="quote-icon">“</div>
+                <h3 class="testimonial-title">Exceptional Branding That Elevated Our Identity and many other details.</h3>
+                <p class="testimonial-text">Our new branding resonated with our audience immediately. We've received so many compliments and new business inquiries.</p>
+                <div class="testimonial-author">
+                    <img src="img/David Lein.png" alt="David Lein" class="author-avatar">
+                    <div class="author-info">
+                        <span class="author-name">David Lein</span>
+                        <span class="author-role">(Web Developer)</span>
+                    </div>
+                </div>
+            </article>
+            <!-- Карточка 6 -->
+            <article class="testimonial-card bg-gray">
+                <div class="quote-icon">“</div>
+                <h3 class="testimonial-title">Strategic Branding & Identity With Immediate Impact.</h3>
+                <p class="testimonial-text">Our new branding resonated with our audience immediately. We've received so many compliments and new business inquiries.</p>
+                <div class="testimonial-author">
+                    <img src="img/Anna Kurbalenko.png" alt="Anna Kurbalenko" class="author-avatar">
+                    <div class="author-info">
+                        <span class="author-name">Anna Kurbalenko</span>
+                        <span class="author-role">(Urban Interiors)</span>
+                    </div>
+                </div>
+            </article>
+        </div>
+    </section>
+
+    <!-- FAQ SECTION -->
+    <main>
+        <section class="faq-section">
+            <div class="faq-container">
+                <div class="faq-header">
+                    <h2 class="faq-title">FREQUENTLY ASKED<br>QUESTIONS</h2>
+                    <p class="faq-subtitle">
+                        Explore our FAQ section to get detailed insights into the features, functionalities, and benefits of using SASS for streamlining operations and boosting sales.
+                    </p>
+                </div>
+                <div class="faq-list">
+                    <details class="faq-item" open>
+                        <summary class="faq-question">
+                            How does SASS help me boost sales through analytics?
+                            <span class="icon-toggle"></span>
+                        </summary>
+                        <div class="faq-answer">
+                            <p>I have to admit i'm not a big ad. I swear to god, loren is a comforter. The elite were evacuated when they were evacuated. I have to admit i'm not a big ad i don't deserve it.</p>
+                        </div>
+                    </details>
+                    <details class="faq-item">
+                        <summary class="faq-question">
+                            Is SASS compatible with different ecommerce platforms and payment gateways?
+                            <span class="icon-toggle"></span>
+                        </summary>
+                        <div class="faq-answer">
+                            <p>I swear to god, loren is a comforter. The elite were evacuated when they were evacuated. I have to admit i'm not a big ad i don't deserve it.</p>
+                        </div>
+                    </details>
+                    <details class="faq-item">
+                        <summary class="faq-question">
+                            Can I track and manage my inventory efficiently with SASS?
+                            <span class="icon-toggle"></span>
+                        </summary>
+                        <div class="faq-answer">
+                            <p>The elite were evacuated when they were evacuated. I have to admit i'm not a big ad. I swear to god, loren is a comforter.</p>
+                        </div>
+                    </details>
+                    <details class="faq-item">
+                        <summary class="faq-question">
+                            What specific ecommerce operations can I streamline with SASS?
+                            <span class="icon-toggle"></span>
+                        </summary>
+                        <div class="faq-answer">
+                            <p>I have to admit i'm not a big ad. I swear to god, loren is a comforter. The elite were evacuated when they were evacuated.</p>
+                        </div>
+                    </details>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="site-footer">
+        <div class="footer-container">
+            <div class="footer-top">
+                <h2 class="footer-logo">IVAN NESTERENKO<span class="logo-symbol">©</span></h2>
+                <div class="footer-nav-grid">
+                    <div class="nav-column">
+                        <span class="nav-title">(Pages)</span>
+                        <ul>
+                            <li><a href="https://php/portfolio.local">Home</a></li>
+                            <li><a href="#">Service</a></li>
+                            <li><a href="#">About</a></li>
+                            <li><a href="contact.php">Contact</a></li>
+                        </ul>
+                    </div>
+                    <div class="nav-column">
+                        <span class="nav-title">(CMS)</span>
+                        <ul>
+                            <li><a href="#">Work</a></li>
+                            <li><a href="#">Work Single</a></li>
+                            <li><a href="#">Blog</a></li>
+                            <li><a href="#">Blog Single</a></li>
+                        </ul>
+                    </div>
+                    <div class="nav-column">
+                        <span class="nav-title">(Utility Pages)</span>
+                        <ul>
+                            <li><a href="#">404</a></li>
+                            <li><a href="#">Licensing</a></li>
+                        </ul>
+                    </div>
+                    <div class="nav-column">
+                        <span class="nav-title">(Socials)</span>
+                        <ul>
+                            <li><a href="https://www.instagram.com/?hl=ru">Instagram</a></li>
+                            <li><a href="https://www.instagram.com/?hl=ru">Behance</a></li>
+                            <li><a href="https://dribbble.com/">Dribbble</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p class="copyright">By Nesterenko Ivan Andreevich</p>
+                <a href="#" class="back-to-top">Back to Top</a>
+            </div>
+        </div>
+    </footer>
+
+ <!-- СКРИПТ ДЛЯ БУРГЕРА -->
+ <script>
+    const burgerBtn = document.querySelector('.burger-btn');
+    const mobileMenu = document.querySelector('.mobile-menu');
+
+    burgerBtn.addEventListener('click', () => {
+        mobileMenu.classList.toggle('active');
+    });
+</script>
+</body>
+</html>
+</body>
+</html>

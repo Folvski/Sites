@@ -1,0 +1,135 @@
+/* Подключение шрифтов */
+@import url('https://fonts.googleapis.com/css2?family=Anton+SC&family=Gambetta:wght@500&family=Inter:wght@400;600&display=swap');
+
+:root {
+    --bg-main: #0E1011;
+    --bg-secondary: #181A1B;
+    --text-primary: #FFFFFF;
+    --text-secondary: #EAEAF2;
+    --text-muted: #C1C1CC;
+    --text-disabled: #8E8E93;
+    --border-color: #27272A;
+    --font-display: 'Anton SC', sans-serif;
+    --font-body: 'Inter', sans-serif;
+    --font-accent: 'Gambetta', serif;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: var(--bg-main);
+    color: var(--text-primary);
+    font-family: var(--font-body);
+}
+
+/* Кастомные классы для сохранения дизайна */
+.display-1, .display-2, .display-3, .display-4 {
+    font-family: var(--font-display);
+}
+
+.logo-symbol {
+    display: inline-block;
+    margin-left: 10px;
+}
+
+.section-label, .intro-label {
+    font-family: var(--font-accent);
+    font-size: 32px;
+    font-weight: 500;
+    color: rgba(14, 16, 17, 0.6);
+    font-style: italic;
+}
+
+@media (max-width: 768px) {
+    .section-label, .intro-label { font-size: 18px; }
+}
+
+/* Sticky image в hero */
+.sticky-image {
+    height: calc(100vh - 80px);
+    position: sticky;
+    top: 80px;
+    overflow: hidden;
+}
+.sticky-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* Проекты */
+.project-item {
+    transition: transform 0.4s ease;
+    overflow: hidden;
+}
+.project-item:hover { transform: translateY(-10px); }
+.project-img { transition: transform 0.6s ease; }
+.project-item:hover .project-img { transform: scale(1.03); }
+.project-overlay-title {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-family: var(--font-display);
+    font-size: 80px;
+    color: white;
+    text-align: center;
+    text-transform: uppercase;
+    text-shadow: 0 2px 10px rgba(0,0,0,0.5);
+    z-index: 2;
+}
+@media (max-width: 768px) {
+    .project-overlay-title { font-size: 40px; }
+}
+
+/* Аватарки */
+.avatar {
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 3px solid #0E1011;
+    margin-left: -15px;
+    transition: transform 0.3s ease;
+}
+.avatar:first-child { margin-left: 0; }
+.avatar:hover {
+    transform: scale(1.2) translateY(-5px);
+    z-index: 10;
+}
+
+/* Компании */
+.company-logo {
+    filter: grayscale(100%);
+    transition: filter 0.3s ease, transform 0.3s ease;
+}
+.company-logo:hover {
+    filter: grayscale(0%);
+    transform: scale(1.05);
+}
+
+/* CTA секция */
+.cta-section {
+    background-color: #0E1011;
+}
+
+/* Футер */
+.site-footer a {
+    transition: opacity 0.3s ease;
+}
+.site-footer a:hover {
+    opacity: 0.7;
+}
+
+/* Адаптив для sticky-image */
+@media (max-width: 992px) {
+    .sticky-image {
+        position: relative;
+        top: 0;
+        height: 50vh;
+    }
+}

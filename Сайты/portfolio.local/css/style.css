@@ -1,0 +1,1623 @@
+
+/* 1. Подключение шрифтов */
+@import url('https://fonts.googleapis.com/css2?family=Anton+SC&family=Gambetta:wght@500&family=Inter:wght@400;600&display=swap');
+
+/* 2. Глобальные переменные */
+:root {
+    /* --- ЦВЕТОВАЯ ПАЛИТРА --- */
+    
+    /* Фоны */
+    --bg-main: #0E1011;      /* Black - Основной фон сайта */
+    --bg-secondary: #181A1B; /* Black 3 - Фон для карточек или второстепенных блоков */
+    --bg-dark: #1F2122;      /* Black 4 - Еще более темный оттенок, если понадобится */
+    
+    /* Текст */
+    --text-primary: #FFFFFF;       /* White - Основные заголовки и важный текст */
+    --text-secondary: #EAEAF2;     /* Gray 0.6 - Второстепенный текст (светло-серый) */
+    --text-muted: #C1C1CC;         /* Gray 0.7 - Приглушенный текст (заголовки колонок в футере) */
+    --text-disabled: #8E8E93;      /* Gray 1 - Неактивный текст или плейсхолдеры */
+    
+    /* Элементы интерфейса */
+    --border-color: #27272A;       /* Gray3 - Цвет тонких линий и разделителей */
+    --accent-hover: rgba(255, 255, 255, 0.1); /* Полупрозрачный белый для ховеров */
+
+    /* --- ШРИФТЫ --- */
+    --font-display: 'Anton SC', sans-serif;   /* Для огромных заголовков */
+    --font-body: 'Inter', sans-serif;         /* Для основного текста и меню */
+    --font-accent: 'Gambetta', serif;         /* Для элегантных подзаголовков */
+
+    /* --- РАЗМЕРЫ И ОТСТУПЫ --- */
+    --container-width: 1920px;    /* Максимальная ширина контента */
+    --gap-columns: 160px;         /* Расстояние между колонками в футере */
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: var(--bg-main);       
+    color: var(--text-primary);             
+    font-family: var(--font-body);
+    -webkit-font-smoothing: antialiased;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+    transition: opacity 0.3s ease;
+}
+
+a:hover {
+    opacity: 0.7;
+}
+/* --- Стили Футера --- */
+
+.site-footer {
+    padding: 96px 96px 64px;
+    background-color: var(--bg-main); /* Используем основной черный фон */
+    width: 100%;
+    border-top: 1px solid var(--border-color); 
+}
+
+.footer-container {
+    max-width: var(--container-width);
+    margin: 0 auto;
+}
+
+/* Логотип */
+.footer-logo {
+    font-family: var(--font-display);
+    font-size: 213px;
+    line-height: 1;
+    letter-spacing: 0;
+    margin-bottom: 80px;
+    white-space: nowrap;
+    color: var(--text-primary); /* Белый цвет */
+}
+
+.logo-symbol {
+    display: inline-block;
+    margin-left: 10px;
+}
+
+/* Сетка навигации */
+.footer-nav-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: var(--gap-columns);
+    margin-bottom: 100px;
+}
+
+.nav-column ul {
+    list-style: none;
+    margin-top: 20px;
+}
+
+.nav-column li {
+    margin-bottom: 12px;
+}
+
+.nav-column a {
+    font-family: var(--font-body);
+    font-size: 26px;
+    font-weight: 600; /* SemiBold */
+    color: var(--text-primary); /* Белый цвет ссылок */
+    text-decoration: underline; 
+    text-underline-offset: 4px;
+    transition: color 0.3s ease;
+}
+
+.nav-column a:hover {
+    color: var(--text-muted); /* При наведении становится серым */
+}
+
+/* Заголовки колонок (Pages, CMS...) */
+.nav-title {
+    font-family: var(--font-accent);
+    font-size: 30px;
+    font-weight: 500; /* Medium */
+    color: var(--text-muted); /* Используем Gray 0.7 (C1C1CC) для заголовков */
+    font-style: italic; 
+    display: block;
+    margin-bottom: 10px;
+}
+
+/* Нижняя часть футера */
+.footer-bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-top: 1px solid var(--border-color); /* Линия разделителя Gray3 */
+    padding-top: 40px;
+}
+
+.copyright {
+    font-family: var(--font-body);
+    font-size: 18px;
+    color: var(--text-primary);
+    text-decoration: underline;
+}
+
+.back-to-top {
+    font-family: var(--font-body);
+    font-size: 18px;
+    font-weight: 600;
+    color: var(--text-primary);
+    text-decoration: underline;
+}
+
+/* --- Адаптив (Базовый) --- */
+@media (max-width: 1400px) {
+    .site-footer {
+        padding: 60px 40px;
+    }
+    .footer-logo {
+        font-size: 120px;
+    }
+    .footer-nav-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 40px;
+    }
+}
+
+@media (max-width: 768px) {
+    .footer-logo {
+        font-size: 60px;
+        margin-bottom: 40px;
+    }
+    .footer-nav-grid {
+        grid-template-columns: 1fr;
+        gap: 30px;
+    }
+    .nav-column a {
+        font-size: 20px;
+    }
+    .footer-bottom {
+        flex-direction: column;
+        gap: 20px;
+        align-items: flex-start;
+    }
+}
+
+/* --- Адаптив (Базовый) --- */
+@media (max-width: 1400px) {
+    .site-footer {
+        padding: 60px 40px;
+    }
+    .footer-logo {
+        font-size: 120px; /* Уменьшаем лого на средних экранах */
+    }
+    .footer-nav-grid {
+        grid-template-columns: repeat(2, 1fr); /* Перестраиваем в 2 колонки */
+        gap: 40px;
+    }
+}
+
+@media (max-width: 768px) {
+    .footer-logo {
+        font-size: 60px;
+        margin-bottom: 40px;
+    }
+    .footer-nav-grid {
+        grid-template-columns: 1fr; /* Одна колонка на мобильных */
+        gap: 30px;
+    }
+    .nav-column a {
+        font-size: 20px;
+    }
+    .footer-bottom {
+        flex-direction: column;
+        gap: 20px;
+        align-items: flex-start;
+    }
+}
+/* --- Стили секции FAQ --- */
+
+.faq-section {
+    background-color: #FFFFFF; /* Белый фон для контраста с остальным сайтом */
+    padding: 96px 96px; /* Отступы из Figma */
+    color: var(--text-primary); /* Переопределяем цвет текста на темный для этой секции */
+}
+
+/* Контейнер для выравнивания */
+.faq-container {
+    max-width: var(--container-width);
+    margin: 20 auto;
+    display: flex;
+    gap: 90px; 
+    align-items: center; /* <-- ЭТО ГЛАВНОЕ ИЗМЕНЕНИЕ: центрирует оба блока по вертикали */
+    justify-content: space-between; /* Распределяет пространство между колонками */
+}
+
+/* Левая колонка: Заголовок */
+.faq-header {
+    flex: 1; /* Занимает доступное пространство */
+    
+}
+
+.faq-title {
+    font-family: var(--font-display);
+    font-size: 80px;
+    line-height: 1.1;
+    letter-spacing: 0;
+    color: #0E1011; /* Black */
+    margin-bottom: 40px;
+    text-transform: uppercase;
+}
+
+.faq-subtitle {
+    font-family: var(--font-body);
+    font-size: 22px;
+    font-weight: 400; /* Regular */
+    line-height: 160%;
+    letter-spacing: 0;
+    color: #525252; /* Gray 2 - чуть темнее для читаемости на белом */
+}
+
+/* Правая колонка: Список вопросов */
+.faq-list {
+    flex: 1.5; /* Правая часть чуть шире */
+    display: flex;
+    flex-direction: column;
+    gap: 20px; /* Расстояние между карточками */
+}
+
+/* Карточка вопроса (details) */
+.faq-item {
+    background-color: #EAEAF2; /* Gray 0.6 */
+    border-radius: 0; /* Если нужны скругления, поставь 8px или больше */
+    overflow: hidden;
+}
+
+/* Заголовок вопроса (summary) */
+.faq-question {
+    list-style: none; /* Убираем стандартный треугольник */
+    padding: 30px 40px;
+    font-family: var(--font-body);
+    font-size: 20px;
+    font-weight: 400; /* Regular */
+    line-height: 180%;
+    letter-spacing: 0;
+    color: #181A1B; /* Black 3 */
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    transition: background-color 0.3s ease;
+}
+
+.faq-question::-webkit-details-marker {
+    display: none; /* Скрываем маркер в Chrome/Safari */
+}
+
+.faq-question:hover {
+    background-color: rgba(0,0,0, 0.05); /* Легкий ховер эффект */
+}
+
+/* Иконка стрелочки */
+.icon-toggle {
+    width: 24px;
+    height: 24px;
+    position: relative;
+    transition: transform 0.3s ease;
+}
+
+/* Рисуем стрелочку через CSS (шеврон вверх) */
+.icon-toggle::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 12px;
+    height: 2px;
+    background-color: #181A1B;
+    transform: translate(-50%, -50%) rotate(-45deg);
+}
+
+.icon-toggle::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 12px;
+    height: 2px;
+    background-color: #181A1B;
+    transform: translate(-50%, -50%) rotate(45deg);
+}
+
+/* Поворот стрелки при открытии */
+details[open] .icon-toggle {
+    transform: rotate(180deg);
+}
+
+/* Текст ответа */
+.faq-answer {
+    padding: 0 40px 30px 40px;
+    font-family: var(--font-body);
+    font-size: 16px;
+    font-weight: 400; /* Regular */
+    line-height: 180%;
+    letter-spacing: 0;
+    color: #8E8E93; /* Gray 1 */
+}
+
+/* --- Адаптив для FAQ --- */
+@media (max-width: 1200px) {
+    .faq-container {
+        flex-direction: column;
+        gap: 60px;
+    }
+    .faq-title {
+        font-size: 72px;
+    }
+    .faq-subtitle {
+        font-size: 24px;
+    }
+}
+
+@media (max-width: 768px) {
+    .faq-section {
+        padding: 60px 20px;
+    }
+    .faq-title {
+        font-size: 48px;
+    }
+    .faq-subtitle {
+        font-size: 18px;
+    }
+    .faq-question {
+        padding: 20px;
+        font-size: 18px;
+    }
+    .faq-answer {
+        padding: 0 20px 20px 20px;
+        font-size: 14px;
+    }
+}
+/* --- Стили секции Testimonials --- */
+
+.testimonials-section {
+    padding: 96px 0 0 0; /* Верхний отступ 96px, нижний — 0 */
+    background-color: #FFFFFF;
+    width: 100%;
+    margin: 0;
+}
+
+.testimonials-container {
+    max-width: var(--container-width); /* 1920px */
+    margin: 0 auto;
+    padding: 0 0; /* <-- ВАЖНО: нет внутренних отступов у контейнера */
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0;
+}
+
+/* --- Заголовочный блок Testimonials --- */
+
+.testimonials-header {
+    grid-column: 1 / -1; /* Занимает все колонки */
+    margin-bottom: 60px;
+    padding: 0 96px; /* <-- ОТСТУПЫ ТОЛЬКО ДЛЯ ЗАГОЛОВКА */
+    border-bottom: 1px solid #EAEAF2;
+}
+
+.section-label {
+    font-family: var(--font-accent);
+    font-size: 32px;
+    font-weight: 500;
+    line-height: 100%;
+    letter-spacing: 0;
+    color: rgba(14, 16, 17, 0.6);
+    display: block;
+    margin-bottom: 20px;
+}
+
+.section-number {
+    margin-left: 10px;
+}
+
+.section-title {
+    font-family: var(--font-display);
+    font-size: 180px;
+    font-weight: 400;
+    line-height: 100%;
+    letter-spacing: 0;
+    color: #0E1011;
+    margin-bottom: 20px;
+    text-transform: uppercase;
+}
+
+.section-subtitle {
+    font-family: var(--font-body);
+    font-size: 60px;
+    font-weight: 600;
+    line-height: 120%;
+    letter-spacing: -2px;
+    color: #525252;
+    max-width: 90%;
+}
+
+/* --- Карточки отзывов --- */
+
+.testimonial-card {
+    padding: 60px 96px; /* <-- ОТСТУПЫ ТОЛЬКО ВНУТРИ КАРТОЧКИ */
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    min-height: 400px;
+}
+
+.bg-light {
+    background-color: #F8F9FA;
+}
+
+.bg-gray {
+    background-color: #EAEAF2;
+}
+
+.quote-icon {
+    font-family: var(--font-display);
+    font-size: 100px;
+    line-height: 1;
+    color: #0E1011;
+    margin-bottom: 15px;
+    opacity: 0.6;
+}
+
+.testimonial-title {
+    font-family: var(--font-body);
+    font-size: 35px;
+    font-weight: 600;
+    line-height: 140%;
+    letter-spacing: -1px;
+    color: #0E1011;
+    margin-bottom: 10px;
+}
+
+.testimonial-text {
+    font-family: var(--font-body);
+    font-size: 20px;
+    font-weight: 400;
+    line-height: 180%;
+    letter-spacing: 0;
+    color: rgba(14, 16, 17, 0.6);
+    margin-bottom: 40px;
+}
+
+.testimonial-author {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.author-avatar {
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    object-fit: cover;
+    background-color: #ccc;
+}
+
+.author-info {
+    display: flex;
+    flex-direction: column;
+}
+
+.author-name {
+    font-family: var(--font-body);
+    font-size: 26px;
+    font-weight: 600;
+    line-height: 130%;
+    letter-spacing: 0;
+    color: #0E1011;
+}
+
+.author-role {
+    font-family: var(--font-accent);
+    font-size: 20px;
+    font-weight: 500;
+    line-height: 100%;
+    letter-spacing: 0;
+    color: #525252;
+    font-style: italic;
+}
+
+/* ========================================
+   АДАПТИВНЫЕ СТИЛИ
+======================================== */
+
+/* Планшеты и маленькие ноутбуки */
+@media (max-width: 1200px) {
+    .testimonials-section {
+        padding: 80px 0;
+    }
+
+    .testimonials-container {
+        grid-template-columns: repeat(2, 1fr); /* 2 колонки */
+    }
+
+    .testimonials-header {
+        padding: 0 60px; /* <-- Адаптивный отступ для заголовка */
+        margin-bottom: 50px;
+    }
+
+    .section-title {
+        font-size: 140px;
+    }
+
+    .section-subtitle {
+        font-size: 48px;
+        letter-spacing: -1px;
+    }
+
+    .section-label {
+        font-size: 24px;
+    }
+
+    .testimonial-card {
+        padding: 40px 60px; /* <-- Адаптивный отступ внутри карточки */
+        min-height: 350px;
+    }
+
+    .quote-icon {
+        font-size: 100px;
+    }
+
+    .testimonial-title {
+        font-size: 32px;
+    }
+
+    .testimonial-text {
+        font-size: 18px;
+    }
+
+    .author-name {
+        font-size: 22px;
+    }
+
+    .author-role {
+        font-size: 18px;
+    }
+}
+
+/* Мобильные устройства */
+@media (max-width: 768px) {
+    .testimonials-section {
+        padding: 60px 0;
+    }
+
+    .testimonials-container {
+        grid-template-columns: 1fr; /* 1 колонка */
+        gap: 20px; /* Отступ между карточками */
+    }
+
+    .testimonials-header {
+        padding: 0 20px; /* <-- Адаптивный отступ для заголовка */
+        margin-bottom: 40px;
+        border-bottom: none;
+    }
+
+    .section-title {
+        font-size: 60px;
+        line-height: 1.1;
+    }
+
+    .section-subtitle {
+        font-size: 24px;
+        font-weight: 600;
+        line-height: 1.4;
+        letter-spacing: 0;
+        max-width: 100%;
+    }
+
+    .section-label {
+        font-size: 18px;
+    }
+
+    .testimonial-card {
+        padding: 30px 20px; /* <-- Адаптивный отступ внутри карточки */
+        min-height: auto;
+    }
+
+    .quote-icon {
+        font-size: 80px;
+        margin-bottom: 15px;
+    }
+
+    .testimonial-title {
+        font-size: 24px;
+        line-height: 1.3;
+        margin-bottom: 15px;
+    }
+
+    .testimonial-text {
+        font-size: 16px;
+        line-height: 1.6;
+        margin-bottom: 30px;
+    }
+
+    .testimonial-author {
+        gap: 15px;
+    }
+
+    .author-avatar {
+        width: 50px;
+        height: 50px;
+    }
+
+    .author-name {
+        font-size: 18px;
+    }
+
+    .author-role {
+        font-size: 16px;
+    }
+}
+
+/* Очень маленькие экраны (опционально) */
+@media (max-width: 480px) {
+    .testimonials-section {
+        padding: 40px 0;
+    }
+
+    .testimonials-container {
+        gap: 15px;
+    }
+
+    .testimonials-header {
+        padding: 0 15px;
+    }
+
+    .section-title {
+        font-size: 40px;
+    }
+
+    .section-subtitle {
+        font-size: 20px;
+    }
+
+    .testimonial-card {
+        padding: 25px 15px;
+    }
+
+    .quote-icon {
+        font-size: 60px;
+    }
+
+    .testimonial-title {
+        font-size: 20px;
+    }
+
+    .testimonial-text {
+        font-size: 14px;
+    }
+
+    .author-avatar {
+        width: 40px;
+        height: 40px;
+    }
+
+    .author-name {
+        font-size: 16px;
+    }
+
+    .author-role {
+        font-size: 14px;
+    }
+}
+
+/* --- Стили секции Services --- */
+
+.services-section {
+    width: 100%;
+    background-color: #FFFFFF;
+}
+
+/* Каждый блок услуги — полноэкранный, 50/50 */
+.service-block {
+    display: flex;
+    width: 100%;
+    min-height: 100vh; /* Занимает всю высоту экрана */
+    position: relative;
+}
+
+/* Чередование: если есть класс .reverse — меняем порядок */
+.service-block.reverse {
+    flex-direction: row-reverse;
+}
+
+/* Фото — ровно 50% ширины */
+.service-image {
+    flex: 0 0 50%; /* Не растягивается, не сжимается, ровно 50% */
+    position: relative;
+    overflow: hidden;
+    background-color: #525252; /* Заглушка, если нет картинки */
+}
+
+.service-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+/* Текст — ровно 50% ширины */
+.service-text {
+    flex: 0 0 50%;
+    padding: 96px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    background-color: #FFFFFF;
+}
+
+/* Заголовок услуги */
+.service-title {
+    font-family: var(--font-display);
+    font-size: 128px;
+    font-weight: 400;
+    line-height: 100%;
+    letter-spacing: 0;
+    color: #0E1011;
+    margin-bottom: 20px;
+    text-transform: uppercase;
+}
+
+/* Подзаголовок */
+.service-subtitle {
+    font-family: var(--font-body);
+    font-size: 40px;
+    font-weight: 600;
+    line-height: 140%;
+    letter-spacing: -1px;
+    color: #0E1011;
+    margin-bottom: 100px;
+}
+
+/* Маленький заголовок (Branding Services и т.д.) */
+.service-label {
+    font-family: var(--font-accent);
+    font-size: 25px;
+    font-weight: 500;
+    line-height: 100%;
+    letter-spacing: 0;
+    color: rgba(14, 16, 17, 0.6);
+    display: block;
+    margin-bottom: 25px;
+}
+
+/* Список услуг */
+.service-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 5px 132px;
+}
+
+.service-list li {
+    font-family: var(--font-body);
+    font-size: 25px;
+    font-weight: 600;
+    line-height: 130%;
+    letter-spacing: -0.5px;
+    color: #0E1011;
+}
+
+
+/* ========================================
+   АДАПТИВНЫЕ СТИЛИ
+======================================== */
+
+/* Планшеты и маленькие ноутбуки */
+@media (max-width: 1200px) {
+    .service-block {
+        flex-direction: column !important; /* Всегда вертикально */
+        min-height: auto;
+    }
+
+    .service-image {
+        height: 50vh; /* Половина высоты экрана */
+        width: 100%;
+    }
+
+    .service-text {
+        padding: 60px 40px;
+    }
+
+    .service-title {
+        font-size: 80px;
+    }
+
+    .service-subtitle {
+        font-size: 28px;
+    }
+
+    .service-label {
+        font-size: 24px;
+    }
+
+    .service-list {
+        grid-template-columns: 1fr;
+        gap: 10px;
+    }
+
+    .service-list li {
+        font-size: 24px;
+    }
+}
+
+/* Мобильные устройства */
+@media (max-width: 768px) {
+    .service-text {
+        padding: 40px 20px;
+    }
+
+    .service-title {
+        font-size: 48px;
+    }
+
+    .service-subtitle {
+        font-size: 20px;
+        letter-spacing: 0;
+    }
+
+    .service-label {
+        font-size: 18px;
+    }
+
+    .service-list li {
+        font-size: 18px;
+    }
+
+    .service-image {
+        height: 40vh;
+    }
+}
+
+/* Очень маленькие экраны */
+@media (max-width: 480px) {
+    .service-text {
+        padding: 30px 15px;
+    }
+
+    .service-title {
+        font-size: 36px;
+    }
+
+    .service-subtitle {
+        font-size: 16px;
+    }
+
+    .service-label {
+        font-size: 16px;
+    }
+
+    .service-list li {
+        font-size: 16px;
+    }
+
+    .service-image {
+        height: 30vh;
+    }
+}
+/* --- Секция заголовка Services --- */
+
+.services-intro {
+    width: 100%;
+    background-color: #FFFFFF;
+    padding: 96px 0 60px 0; /* Верхний отступ 96px, нижний 60px — как в testimonials */
+}
+
+.services-intro-container {
+    max-width: var(--container-width);
+        margin: 0 auto;
+    padding: 0 96px; /* Внутренние отступы слева/справа */
+}
+
+.intro-label {
+    font-family: var(--font-accent);
+    font-size: 32px;
+    font-weight: 500;
+    line-height: 100%;
+      letter-spacing: 0;
+    color: rgba(14, 16, 17, 0.6);
+    display: block;
+    margin-bottom: 20px;
+}
+
+.intro-number {
+    margin-left: 10px;
+}
+
+.intro-title {
+    font-family: var(--font-display);
+    font-size: 210px;
+    font-weight: 400;
+             line-height: 100%;
+    letter-spacing: 0;
+    color: #0E1011;
+    margin-bottom: 25px;
+    text-transform: uppercase;
+}
+
+.intro-subtitle {
+    font-family: var(--font-body);
+    font-size: 60px;
+    font-weight: 600;
+    line-height: 120%;
+    letter-spacing: -2px;
+    color: #525252;
+     margin-bottom: 92px;
+    max-width: 90%;
+}
+
+/* --- Адаптив для заголовка Services --- */
+
+@media (max-width: 1200px) {
+    .services-intro {
+        padding: 80px 0 50px 0;
+    }
+
+    .services-intro-container {
+        padding: 0 60px;
+    }
+
+    .intro-title {
+        font-size: 140px;
+    }
+
+    .intro-subtitle {
+        font-size: 48px;
+        letter-spacing: -1px;
+    }
+
+    .intro-label {
+        font-size: 24px;
+    }
+}
+
+@media (max-width: 768px) {
+    .services-intro {
+        padding: 60px 0 40px 0;
+    }
+
+    .services-intro-container {
+        padding: 0 20px;
+    }
+
+    .intro-title {
+        font-size: 60px;
+        line-height: 1.1;
+    }
+
+    .intro-subtitle {
+        font-size: 24px;
+        font-weight: 600;
+        line-height: 1.4;
+        letter-spacing: 0;
+        max-width: 100%;
+    }
+
+    .intro-label {
+        font-size: 18px;
+    }
+}
+
+@media (max-width: 480px) {
+    .services-intro {
+        padding: 40px 0 30px 0;
+    }
+
+    .services-intro-container {
+        padding: 0 15px;
+    }
+
+    .intro-title {
+        font-size: 40px;
+    }
+
+    .intro-subtitle {
+        font-size: 20px;
+    }
+
+    .intro-label {
+        font-size: 16px;
+    }
+}
+
+/* --- Стили секции CTA --- */
+
+.cta-section {
+    width: 100%;
+    background-color: #0E1011; /* Black */
+    padding: 92px 0 92px 0; /* Как в Figma: top 92, bottom 60 */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.cta-container {
+    max-width: var(--container-width);
+    margin: 0 auto;
+    padding: 0 96px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 24px; /* Отступ между всеми элементами */
+    text-align: center;
+}
+
+/* Маленький текст сверху */
+.cta-label {
+    font-family: var(--font-body);
+    font-size: 20px;
+    font-weight: 400; /* Regular */
+    line-height: 180%;
+    letter-spacing: 0;
+    color: #EAEAF2; /* Gray 0.6 */
+}
+
+/* Ряд аватарок */
+.cta-avatars {
+    display: flex;
+    justify-content: center;
+    gap: 0; /* Без зазоров — они перекрываются */
+}
+
+.avatar {
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 3px solid #0E1011; /* Чёрная обводка для эффекта перекрытия */
+    margin-left: -15px; /* Перекрытие аватарок */
+}
+
+.avatar:first-child {
+    margin-left: 0; /* Первая аватарка без отступа слева */
+}
+
+/* Главный заголовок */
+.cta-title {
+    font-family: var(--font-display);
+    font-size: 70px;
+    font-weight: 400; /* Regular для Anton SC */
+    line-height: 110%;
+    letter-spacing: 0;
+    color: #EAEAF2; /* Gray 0.6 */
+    text-transform: uppercase;
+    margin: 0;
+}
+
+/* Кнопка */
+.cta-button {
+    display: inline-block;
+    padding: 18px 162px;
+    background: linear-gradient(90deg, #FFFFFF 0%, #a4a4ac 100%);
+    color: #0E1011;
+    font-family: var(--font-body);
+    font-size: 20px;
+    font-weight: 600; /* Semi Bold */
+    text-decoration: none;
+    border-radius: 50px; /* Полностью скруглённая */
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.cta-button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+}
+
+/* ========================================
+   АДАПТИВНЫЕ СТИЛИ
+======================================== */
+
+@media (max-width: 1200px) {
+    .cta-section {
+        padding: 80px 0 50px 0;
+    }
+
+    .cta-container {
+        padding: 0 60px;
+        gap: 20px;
+    }
+
+    .cta-title {
+        font-size: 48px;
+    }
+
+    .avatar {
+        width: 50px;
+        height: 50px;
+        margin-left: -12px;
+    }
+
+    .cta-button {
+        padding: 14px 40px;
+        font-size: 18px;
+    }
+}
+
+@media (max-width: 768px) {
+    .cta-section {
+        padding: 60px 0 40px 0;
+    }
+
+    .cta-container {
+        padding: 0 20px;
+        gap: 16px;
+    }
+
+    .cta-label {
+        font-size: 16px;
+    }
+
+    .cta-title {
+        font-size: 32px;
+        line-height: 1.2;
+    }
+
+    .avatar {
+        width: 40px;
+        height: 40px;
+        margin-left: -10px;
+    }
+
+    .cta-button {
+        padding: 12px 32px;
+        font-size: 16px;
+        width: 100%; /* На мобильных кнопка на всю ширину */
+        max-width: 300px;
+    }
+}
+
+@media (max-width: 480px) {
+    .cta-section {
+        padding: 40px 0 30px 0;
+    }
+
+    .cta-container {
+        padding: 0 15px;
+        gap: 12px;
+    }
+
+    .cta-title {
+        font-size: 24px;
+    }
+
+    .avatar {
+        width: 32px;
+        height: 32px;
+        margin-left: -8px;
+    }
+
+    .cta-button {
+        padding: 10px 24px;
+        font-size: 14px;
+    }
+}
+
+/* --- Стили секции Projects --- */
+
+.projects-section {
+    width: 100%;
+    background-color: #FFFFFF;
+    padding: 0;
+}
+
+.projects-container {
+    max-width: var(--container-width);
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    grid-template-rows: repeat(2, 1fr);
+    gap: 0;
+}
+
+.project-item {
+    display: flex;
+    flex-direction: column;
+    min-height: 600px;
+}
+
+/* Обёртка для фото и текста */
+.project-image-wrapper {
+    position: relative;
+    flex: 1;
+    overflow: hidden;
+}
+
+/* Реальное изображение */
+.project-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+/* Название проекта поверх фото */
+.project-overlay-title {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-family: var(--font-display);
+    font-size: 80px;
+    font-weight: 400;
+    line-height: 100%;
+    letter-spacing: 0;
+    color: #FFFFFF;
+    text-align: center;
+    text-transform: uppercase;
+    margin: 0;
+    padding: 0 20px;
+    z-index: 2; /* Поверх картинки */
+    text-shadow: 0 2px 10px rgba(0, 0, 0, 0.5); /* Тень для читаемости */
+}
+
+/* Информация под фото */
+.project-info {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 33px 40px;
+    background-color: #FFFFFF;
+    border-top: 1px solid #EAEAF2;
+}
+
+.project-name {
+    font-family: var(--font-body);
+    font-size: 20px;
+    font-weight: 800; /* Regular */
+    line-height: 100%;
+    letter-spacing: 0;
+    color: #0E1011;
+}
+
+.project-year {
+    font-family: var(--font-body);
+    font-size: 16px;
+    font-weight: 400;
+    line-height: 100%;
+    letter-spacing: 0;
+    color: #8E8E93; /* Gray 1 */
+    font-style: italic;
+}
+
+/* ========================================
+   АДАПТИВНЫЕ СТИЛИ
+======================================== */
+
+@media (max-width: 1200px) {
+    .projects-container {
+        grid-template-columns: 1fr; /* 1 колонка на планшетах */
+        grid-template-rows: auto;
+    }
+
+    .project-item {
+        min-height: auto;
+    }
+
+    .project-image-wrapper {
+        height: 400px;
+    }
+
+    .project-overlay-title {
+        font-size: 60px;
+    }
+
+    .project-info {
+        padding: 16px 30px;
+    }
+
+    .project-name {
+        font-size: 18px;
+    }
+
+    .project-year {
+        font-size: 14px;
+    }
+}
+
+@media (max-width: 768px) {
+    .project-image-wrapper {
+        height: 300px;
+    }
+
+    .project-overlay-title {
+        font-size: 40px;
+    }
+
+    .project-info {
+        padding: 12px 20px;
+    }
+
+    .project-name {
+        font-size: 16px;
+    }
+
+    .project-year {
+        font-size: 12px;
+    }
+}
+
+@media (max-width: 480px) {
+    .project-image-wrapper {
+        height: 250px;
+    }
+
+    .project-overlay-title {
+        font-size: 32px;
+    }
+
+    .project-info {
+        padding: 10px 15px;
+    }
+
+    .project-name {
+        font-size: 14px;
+    }
+
+    .project-year {
+        font-size: 12px;
+    }
+}
+
+/* ========================================
+   ПРОСТОЙ ХЕДЕР + БУРГЕР (НОВЫЙ)
+======================================== */
+
+.simple-header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    background-color: #FFFFFF;
+    z-index: 1000;
+    border-bottom: 1px solid #EAEAF2;
+    padding: 20px 96px;
+}
+
+.header-container {
+    max-width: var(--container-width);
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.header-logo {
+    font-family: var(--font-display);
+    font-size: 24px;
+    font-weight: 400;
+    color: #0E1011;
+    text-decoration: none;
+}
+
+.desktop-nav {
+    display: flex;
+    gap: 32px;
+    align-items: center;
+}
+
+.desktop-nav a {
+    font-family: var(--font-body);
+    font-size: 22px;
+    font-weight: 600;
+    color: #0E1011;
+    text-decoration: none;
+}
+
+.header-cta {
+    text-decoration: underline;
+    text-underline-offset: 4px;
+}
+
+/* Кнопка Бургера (скрыта на десктопе) */
+.burger-btn {
+    display: none;
+    background: none;
+    border: none;
+    cursor: pointer;
+    flex-direction: column;
+    gap: 5px;
+    padding: 5px;
+}
+.burger-btn span {
+    display: block;
+    width: 25px;
+    height: 2px;
+    background-color: #0E1011;
+    transition: 0.3s;
+}
+
+/* Мобильное меню (скрыто по умолчанию) */
+.mobile-menu {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    width: 100%;
+    background-color: #FFFFFF;
+    flex-direction: column;
+    padding: 20px 96px;
+    border-bottom: 1px solid #EAEAF2;
+    z-index: 999;
+}
+.mobile-menu.active {
+    display: flex;
+}
+.mobile-menu a {
+    padding: 15px 0;
+    font-size: 20px;
+    font-weight: 600;
+    color: #0E1011;
+    border-bottom: 1px solid #eee;
+    text-decoration: none;
+}
+
+/* ========================================
+   HERO SECTION (ТВОИ СТАРЫЕ РАБОЧИЕ СТИЛИ)
+======================================== */
+
+.hero-section {
+    width: 100%;
+    background-color: #FFFFFF;
+    padding-top: 80px; /* Отступ сверху, чтобы хедер не перекрывал контент */
+}
+
+.hero-container {
+    max-width: var(--container-width);
+    margin: 0 auto;
+    display: flex;
+    min-height: calc(100vh - 80px); /* Высота минус высота хедера */
+}
+
+/* Левая часть: Фото (Залипает при скролле) */
+.hero-image-wrapper {
+    flex: 1;
+    height: calc(100vh - 80px);
+    position: sticky;
+    top: 80px; /* Прилипает под хедером */
+    overflow: hidden;
+    z-index: 1;
+}
+
+.hero-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    display: block;
+}
+
+/* Правая часть: Контент */
+.hero-content {
+    flex: 1;
+    padding: 96px;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    gap: 40px;
+    z-index: 2;
+    background-color: #FFFFFF;
+}
+
+.hero-title {
+    font-family: var(--font-display);
+    font-size: 160px;
+    line-height: 100%;
+    color: #0E1011;
+    text-transform: uppercase;
+    margin: 0;
+}
+
+.logo-symbol {
+    display: inline-block;
+    margin-left: 10px;
+}
+
+.hero-location {
+    font-family: var(--font-accent);
+    font-size: 32px;
+    color: rgba(14, 16, 17, 0.6);
+    font-style: italic;
+}
+
+.hero-subtitle {
+    font-family: var(--font-body);
+    font-size: 32px;
+    font-weight: 600;
+    line-height: 140%;
+    letter-spacing: -1px;
+    color: #0E1011;
+    margin: 0;
+}
+
+.about-block {
+    margin-top: 92px;
+}
+
+.section-label {
+    font-family: var(--font-accent);
+    font-size: 32px;
+    color: rgba(14, 16, 17, 0.6);
+    display: block;
+    margin-bottom: 20px;
+}
+
+.about-title {
+    font-family: var(--font-display);
+    font-size: 80px;
+    line-height: 100%;
+    color: #0E1011;
+    text-transform: uppercase;
+    margin-bottom: 20px;
+}
+
+.about-text {
+    font-family: var(--font-body);
+    font-size: 18px;
+    line-height: 180%;
+    color: #525252;
+    margin-bottom: 20px;
+}
+
+.companies-block {
+    margin-top: 60px;
+}
+
+.companies-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 40px;
+    align-items: center;
+}
+
+.company-logo {
+    width: 100%;
+    max-width: 300px;
+    filter: grayscale(100%);
+    transition: filter 0.3s ease;
+}
+
+.company-logo:hover {
+    filter: grayscale(0%);
+}
+
+/* ========================================
+   АДАПТИВ ДЛЯ ХЕДЕРА И HERO
+======================================== */
+
+@media (max-width: 1200px) {
+    .simple-header { padding: 15px 40px; }
+    .desktop-nav { display: none; } /* Скрываем обычное меню */
+    .burger-btn { display: flex; } /* Показываем бургер */
+    
+    .mobile-menu { padding: 20px 40px; }
+    
+    .hero-container { flex-direction: column; }
+    .hero-image-wrapper { height: 50vh; position: relative; top: 0; }
+    .hero-content { padding: 60px 40px; gap: 30px; }
+    .hero-title { font-size: 100px; }
+    .hero-subtitle { font-size: 24px; }
+    .about-title { font-size: 60px; }
+    .companies-grid { grid-template-columns: repeat(2, 1fr); gap: 20px; }
+}
+
+@media (max-width: 768px) {
+    .simple-header { padding: 15px 20px; }
+    .mobile-menu { padding: 20px 20px; }
+    .hero-content { padding: 40px 20px; gap: 20px; }
+    .hero-title { font-size: 60px; }
+    .hero-subtitle { font-size: 20px; }
+    .about-title { font-size: 40px; }
+    .about-text { font-size: 16px; }
+    .companies-grid { grid-template-columns: repeat(2, 1fr); gap: 15px; }
+    .company-logo { max-width: 80px; }
+}
